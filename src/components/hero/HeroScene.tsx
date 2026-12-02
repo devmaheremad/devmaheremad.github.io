@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useRef, type MutableRefObject } from "react";
+import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, MeshTransmissionMaterial, Text } from "@react-three/drei";
 import * as THREE from "three";
+import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Theme } from "@/lib/theme";
 
 type Power = MutableRefObject<number>;
@@ -22,48 +23,117 @@ const PALETTE = {
 } satisfies Record<Theme, Record<string, string | number>>;
 type Palette = (typeof PALETTE)[Theme];
 
-// A glass knot floating in front of the name. The glass refracts the text behind it; pressing and holding
-// "overdrives" it: faster spin, stronger chromatic aberration and distortion.
+// The outline of a stroked polyline with round caps and mitred joints, as a flat shape to extrude.
+function stroke(pts: [number, number][], width: number) {
+  const h = width / 2;
+  const n = pts.length;
+  const seg = pts.slice(0, -1).map(([x0, y0], i) => {
+    const [x1, y1] = pts[i + 1];
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    return { nx: -(y1 - y0) / len, ny: (x1 - x0) / len };
+  });
+  // The point at vertex i, offset to one side (s = 1 left, -1 right); at a joint, where the two offset edges meet.
+  const side = (i: number, s: number): [number, number] => {
+    const [x, y] = pts[i];
+    if (i === 0 || i === n - 1) {
+      const e = seg[Math.min(i, n - 2)];
+      return [x + e.nx * h * s, y + e.ny * h * s];
+    }
+    const a = seg[i - 1];
+    const b = seg[i];
+    const ml = Math.hypot(a.nx + b.nx, a.ny + b.ny);
+    const mx = (a.nx + b.nx) / ml;
+    const my = (a.ny + b.ny) / ml;
+    const k = h / (mx * a.nx + my * a.ny);
+    return [x + mx * k * s, y + my * k * s];
+  };
+  const shape = new THREE.Shape();
+  shape.moveTo(...side(0, 1));
+  for (let i = 1; i < n; i++) shape.lineTo(...side(i, 1));
+  const end = seg[n - 2];
+  const endAngle = Math.atan2(end.ny, end.nx);
+  shape.absarc(pts[n - 1][0], pts[n - 1][1], h, endAngle, endAngle - Math.PI, true);
+  for (let i = n - 2; i >= 0; i--) shape.lineTo(...side(i, -1));
+  const startAngle = Math.atan2(-seg[0].ny, -seg[0].nx);
+  shape.absarc(pts[0][0], pts[0][1], h, startAngle, startAngle - Math.PI, true);
+  return shape;
+}
+
+// "</>", the mark of the trade, as one piece of thick bevelled glass. The slash sits a little in front of the two
+// brackets, so the three parts shift against each other as it turns. Smooth normals over the bevels, sharp corners
+// kept (creased normals), so the light runs along the edges like on cut glass.
+function codeMark() {
+  const extrude = { depth: 0.34, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.07, bevelSegments: 10, curveSegments: 28 };
+  const W = 0.26;
+  const X = 1.36;
+  const lt = new THREE.ExtrudeGeometry(stroke([[0.42 - X, 0.72], [-0.42 - X, 0], [0.42 - X, -0.72]], W), extrude);
+  const gt = new THREE.ExtrudeGeometry(stroke([[X - 0.42, 0.72], [X + 0.42, 0], [X - 0.42, -0.72]], W), extrude);
+  const slash = new THREE.ExtrudeGeometry(stroke([[-0.28, -0.86], [0.28, 0.86]], W), extrude);
+  slash.translate(0, 0, 0.24);
+  const merged = mergeGeometries([lt, slash, gt]);
+  [lt, slash, gt].forEach((g) => g.dispose());
+  merged.deleteAttribute("uv");
+  const mark = toCreasedNormals(merged, Math.PI / 4);
+  merged.dispose();
+  mark.center();
+  return mark;
+}
+
+// The code mark floats in front of the name and refracts the text behind it. It sways gently and leans toward the
+// pointer; pressing and holding "overdrives" it: it turns on its axis, swells, and the glass splits the light
+// (chromatic aberration, distortion). On release it settles back to face the visitor. With reduced motion the sway
+// is much smaller and the mark does not breathe.
 function Core({ power, pal }: { power: Power; pal: Palette }) {
   const mesh = useRef<THREE.Mesh>(null!);
   const mat = useRef<TransmissionMat>(null!);
+  const spin = useRef(0);
+  const geo = useMemo(() => codeMark(), []);
+  useEffect(() => () => geo.dispose(), [geo]);
+  // The scene only mounts in the browser (ssr: false), so matchMedia is there.
+  const calm = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   const { viewport } = useThree();
   const narrow = viewport.aspect < 1;
-  const base = narrow ? viewport.width / 5 : Math.min(0.82, viewport.width / 8.5);
+  const base = narrow ? viewport.width / 6.2 : Math.min(0.6, viewport.width / 11);
 
   useFrame((state, dt) => {
     const p = power.current;
+    const t = state.clock.elapsedTime;
     const m = mesh.current;
-    m.rotation.x += dt * (0.12 + p * 2.4);
-    m.rotation.y += dt * (0.18 + p * 3.2);
-    m.position.x = THREE.MathUtils.damp(m.position.x, state.pointer.x * 0.55, 2.6, dt);
-    m.position.y = THREE.MathUtils.damp(m.position.y, state.pointer.y * 0.35, 2.6, dt);
-    const breathe = Math.sin(state.clock.elapsedTime * 1.4) * 0.015;
-    m.scale.setScalar(base * (1 + breathe + p * 0.22));
+    const sway = calm ? 0.3 : 1;
+    // Holding turns it; letting go eases it back to the nearest full turn, so it never rests mirrored.
+    if (p > 0.04) spin.current += dt * p * p * 7;
+    else spin.current = THREE.MathUtils.damp(spin.current, Math.round(spin.current / (Math.PI * 2)) * Math.PI * 2, 2.2, dt);
+    const ry = Math.sin(t * 0.42) * 0.36 * sway + state.pointer.x * 0.32 * sway;
+    const rx = Math.sin(t * 0.29) * 0.1 * sway - state.pointer.y * 0.2 * sway;
+    m.rotation.y = THREE.MathUtils.damp(m.rotation.y - spin.current, ry, 3, dt) + spin.current;
+    m.rotation.x = THREE.MathUtils.damp(m.rotation.x, rx, 3, dt);
+    m.position.x = THREE.MathUtils.damp(m.position.x, state.pointer.x * 0.4 * sway, 2.6, dt);
+    m.position.y = THREE.MathUtils.damp(m.position.y, state.pointer.y * 0.25 * sway + Math.sin(t * 0.8) * 0.04 * sway, 2.6, dt);
+    const breathe = calm ? 0 : Math.sin(t * 1.2) * 0.012;
+    m.scale.setScalar(base * (1 + breathe + p * 0.18));
     if (mat.current) {
-      mat.current.chromaticAberration = 0.08 + p * 1.1;
-      mat.current.distortion = 0.3 + p * 1.4;
-      mat.current.temporalDistortion = 0.08 + p * 0.7;
+      mat.current.chromaticAberration = 0.06 + p * 1.1;
+      mat.current.distortion = 0.22 + p * 1.3;
+      mat.current.temporalDistortion = 0.05 + p * 0.6;
     }
   });
 
   return (
-    <mesh ref={mesh}>
-      <torusKnotGeometry args={[1, 0.33, 256, 40]} />
+    <mesh ref={mesh} geometry={geo}>
       <MeshTransmissionMaterial
         ref={mat as never}
         backside
-        backsideThickness={0.6}
+        backsideThickness={0.5}
         samples={6}
-        resolution={512}
-        thickness={1.1}
-        roughness={0.04}
-        ior={1.35}
-        anisotropicBlur={0.15}
-        chromaticAberration={0.08}
-        distortion={0.3}
-        distortionScale={0.45}
-        temporalDistortion={0.08}
+        resolution={768}
+        thickness={1.3}
+        roughness={0.02}
+        ior={1.42}
+        anisotropicBlur={0.12}
+        chromaticAberration={0.06}
+        distortion={0.22}
+        distortionScale={0.4}
+        temporalDistortion={0.05}
         color={pal.glass}
       />
     </mesh>
