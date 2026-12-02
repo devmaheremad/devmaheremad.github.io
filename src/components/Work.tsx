@@ -102,7 +102,7 @@ export default function Work({ groups, lang = "en" }: { groups: { title: string;
     <section ref={root} id="projects" data-sound="projects" className="relative px-5 py-[16vh] sm:px-10">
       <div className="mb-14 flex items-end justify-between gap-6">
         <div>
-          <p className="eyebrow mb-6">( 03 ) — {t.label}</p>
+          <p className="eyebrow mb-6">( 04 ) — {t.label}</p>
           <h2 className="font-display text-[clamp(3rem,9vw,9rem)] font-extrabold leading-[0.85] tracking-tighter">
             {t.title}
             <span className="text-gradient">.</span>

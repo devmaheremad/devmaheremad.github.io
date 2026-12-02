@@ -3,6 +3,7 @@
 > Senior Frontend Engineer (مهندس برمجيات أول متخصص في الواجهات الأمامية) with 5+ years building fast, accessible React, Next.js and TypeScript frontends for SaaS, e-commerce and booking products. Online handle: devmaheremad. Based in Palestine. Available now: remote, hybrid or on-site, open to relocation.
 
 ## Highlights
+- Built the live websites of The Sailors (https://www.thesailors.ai/, https://thesailors.art/) and CoffeeTalk's launch site (https://coffeetalks.co/): Saudi character, motion, Arabic and English, sound, and enquiry emails designed in each site's own style.
 - Took an application from about 55% to 95%+ on Lighthouse (rendering optimization, code splitting, caching, asset optimization).
 - Built and launched a FIFA World Cup Qatar 2022 ticket-booking experience that supported about $20,000 in revenue per match event.
 - Advocated Next.js as the foundation of KoninPay, a multi-store SaaS platform, with a written technical comparison; seven live storefronts run on it.

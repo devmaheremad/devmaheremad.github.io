@@ -2,6 +2,7 @@ import Hero from "@/components/hero/Hero";
 import Manifesto from "@/components/Manifesto";
 import Stats from "@/components/Stats";
 import Work from "@/components/Work";
+import Sailors from "@/components/Sailors";
 import Storefronts from "@/components/Storefronts";
 import CaseStudies from "@/components/CaseStudies";
 import Experience from "@/components/Experience";
@@ -19,6 +20,7 @@ export default function Home() {
         <Hero intro={c.intro} />
         <Manifesto text={c.manifesto} />
         <Stats items={c.stats} />
+        <Sailors />
         <Storefronts />
         <Work groups={c.workGroups} />
         <CaseStudies items={c.caseStudies} />
@@ -26,7 +28,7 @@ export default function Home() {
         <GoDeeper />
         <Marquee />
       </main>
-      <Contact index="07" />
+      <Contact index="08" />
     </>
   );
 }

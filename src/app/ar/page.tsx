@@ -3,6 +3,7 @@ import Hero from "@/components/hero/Hero";
 import Manifesto from "@/components/Manifesto";
 import Stats from "@/components/Stats";
 import Work from "@/components/Work";
+import Sailors from "@/components/Sailors";
 import Storefronts from "@/components/Storefronts";
 import CaseStudies from "@/components/CaseStudies";
 import Experience from "@/components/Experience";
@@ -56,6 +57,7 @@ export default function ArabicHome() {
         <Hero lang="ar" intro={c.intro} />
         <Manifesto lang="ar" text={c.manifesto} />
         <Stats items={c.stats} />
+        <Sailors lang="ar" />
         <Storefronts lang="ar" />
         <Work lang="ar" groups={c.workGroups} />
         <CaseStudies lang="ar" items={c.caseStudies} />
@@ -63,7 +65,7 @@ export default function ArabicHome() {
         <GoDeeper lang="ar" />
         <Marquee />
       </main>
-      <Contact index="07" lang="ar" />
+      <Contact index="08" lang="ar" />
     </div>
   );
 }

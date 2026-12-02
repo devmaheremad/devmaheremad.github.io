@@ -580,3 +580,21 @@ html.theme-fade * {
     transform: none;
   }
 }
+
+/* ---------- The Sailors work (components/Sailors.tsx) ---------- */
+/* With reduced motion the old thesailors.ai page does not lift away inside the browser frame: the frame shows the new
+   site, the address bar says "Now", and the old page sits beside the story as a still image with its caption. */
+@media (prefers-reduced-motion: reduce) {
+  .sl-before,
+  .sl-state-before {
+    display: none;
+  }
+
+  .sl-state-now {
+    opacity: 1;
+  }
+
+  .sl-before-still {
+    display: block;
+  }
+}
