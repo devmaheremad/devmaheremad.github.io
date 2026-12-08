@@ -153,9 +153,12 @@
   font-family: var(--font-display), var(--font-ar-display), sans-serif;
 }
 
-/* Mono labels keep their Latin font; Arabic letters inside them fall back to the Arabic body font. */
+/* Mono labels keep their Latin font; Arabic letters inside them use the Arabic body font. next/font names the faces
+   after the font: "JetBrains Mono" (Latin, Greek and Cyrillic ranges) and "JetBrains Mono Fallback" (local Arial for
+   every other character, such as the arrows). "IBM Plex Sans Arabic" goes between the two, or Arial takes the Arabic
+   letters; the arrows keep the same Arial face as before. */
 .ar-page .font-mono {
-  font-family: var(--font-mono), var(--font-ar-body), ui-monospace, monospace;
+  font-family: "JetBrains Mono", "IBM Plex Sans Arabic", var(--font-mono), var(--font-ar-body), ui-monospace, monospace;
 }
 
 /* The English inner pages set headings very tight; Arabic needs room for the dots and marks above and below. */
