@@ -20,6 +20,10 @@ export const OG_AR = {
   alt: "ماهر المشهراوي (Maher Almashharawi)، مهندس برمجيات أول · Senior Frontend Engineer. React وNext.js وTypeScript. devmaheremad.com",
 };
 
+// The English site description: the root layout's meta description and the web manifest.
+export const SITE_DESCRIPTION =
+  "Senior Frontend Engineer with 5+ years building fast, accessible React and Next.js products for SaaS, e-commerce and booking. Remote, hybrid or on-site.";
+
 // Every spelling people search for: the Arabic name, the handle, and the hyphenated forms.
 export const NAME_VARIANTS = ["ماهر المشهراوي", "devmaheremad", "Maher Al-Mashharawi", "Maher Al Mashharawi"];
 

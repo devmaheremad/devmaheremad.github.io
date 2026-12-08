@@ -9,7 +9,7 @@ import PageTransition from "@/components/PageTransition";
 import LangSync from "@/components/LangSync";
 import SoundFx from "@/components/SoundFx";
 import { profile } from "@/content/site";
-import { NAME_VARIANTS } from "@/lib/seo";
+import { NAME_VARIANTS, SITE_DESCRIPTION } from "@/lib/seo";
 import { THEME_BG, THEME_SCRIPT } from "@/lib/theme-script";
 import { body, display, mono } from "@/lib/fonts";
 
@@ -19,7 +19,7 @@ const HANDLE = "devmaheremad";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: `${profile.name} (${HANDLE}) — ${profile.role}`, template: `%s — ${profile.name}` },
-  description: "Senior Frontend Engineer with 5+ years building fast, accessible React and Next.js products for SaaS, e-commerce and booking. Remote, hybrid or on-site.",
+  description: SITE_DESCRIPTION,
   applicationName: profile.name,
   authors: [{ name: profile.name, url: SITE }],
   creator: profile.name,
