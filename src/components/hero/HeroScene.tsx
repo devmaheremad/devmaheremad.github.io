@@ -143,7 +143,10 @@ function Core({ power, pal }: { power: Power; pal: Palette }) {
 function Backdrop({ power, pal }: { power: Power; pal: Palette }) {
   const { viewport } = useThree();
   const group = useRef<THREE.Group>(null!);
-  const size = viewport.aspect < 1 ? viewport.width / 3.9 : Math.min(viewport.width / 5.2, viewport.height / 2.4);
+  // MAHER in Syne 800 is 6.1 em wide (ink, with the -0.04 em spacing). The text sits 8.4 units from the camera and the
+  // viewport is measured 6 units away, so the visible width at the text is 1.4 x viewport.width. Portrait screens use
+  // width / 5, so the name fills about 87% of the screen width and stays inside both edges (RESP-01).
+  const size = viewport.aspect < 1 ? viewport.width / 5 : Math.min(viewport.width / 5.2, viewport.height / 2.4);
   useFrame((state, dt) => {
     group.current.position.x = THREE.MathUtils.damp(group.current.position.x, -state.pointer.x * 0.25, 2, dt);
     group.current.position.y = THREE.MathUtils.damp(group.current.position.y, -state.pointer.y * 0.12, 2, dt);

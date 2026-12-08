@@ -6,7 +6,8 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 
 ## [Unreleased]
 
-Branch `audit-fixes-2026-12`: fixes from the 2026-12-08 delivery audit. The look and the motion are unchanged.
+Branch `audit-fixes-2026-12`: fixes from the 2026-12-08 delivery audit. The motion is unchanged. Visible changes, with
+the owner's OK: the 3D name on portrait screens and the Arabic font in mono labels.
 
 ### Added
 - Bilingual 404 page in the site's style, with one `<title>` and a link home in the visitor's language. (NAV-03, TXT-17)
@@ -34,8 +35,9 @@ Branch `audit-fixes-2026-12`: fixes from the 2026-12-08 delivery audit. The look
   TXT-16)
 - Heading levels no longer skip on case study and stories pages. (A11Y-06, SEO-11)
 - Text contrast in the Sailors section and in the light theme. (A11Y-04, RESP-12)
-- The hero's CSS name fits small and landscape phone screens; no sideways scroll at 320-360 px. The 3D scene is
-  unchanged. (RESP-01, RESP-06)
+- The hero name fits small and landscape phone screens, in the CSS layer and in the 3D scene: on portrait screens
+  the 3D MAHER fills about 87% of the width instead of running past both edges. No sideways scroll at 320-360 px.
+  (RESP-01, RESP-06)
 - Logical (start/end) position and margin classes, so Arabic pages mirror correctly. (RESP-05)
 - Console warnings: unused font preloads and a GSAP "target not found" on Arabic pages. (TEST-02)
 - With JavaScript off, the loading screen no longer covers the page. (TEST-14)
