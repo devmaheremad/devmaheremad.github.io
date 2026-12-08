@@ -33,7 +33,8 @@ export default function Motion({ children, className }: { children: ReactNode; c
       heroSplits.forEach((s) => s.chars.forEach((c) => c.closest(".text-gradient") && c.classList.add("text-gradient-char")));
       heroChars = heroSplits.flatMap((s) => s.chars);
       if (!reduce) {
-        gsap.set(heroChars, { yPercent: 115, rotate: 7 });
+        // Arabic heroes are not split (no chars): an empty target makes GSAP warn "target not found".
+        if (heroChars.length) gsap.set(heroChars, { yPercent: 115, rotate: 7 });
         gsap.set(HERO_FADE, { opacity: 0, y: 18 });
       }
 
@@ -96,7 +97,7 @@ export default function Motion({ children, className }: { children: ReactNode; c
     // The hero plays once the preloader (first visit) or the page curtain (later visits) is out of the way.
     const stop = onReady(() => {
       if (reduce) return;
-      gsap.to(heroChars, {
+      if (heroChars.length) gsap.to(heroChars, {
         yPercent: 0,
         rotate: 0,
         duration: 1.3,
