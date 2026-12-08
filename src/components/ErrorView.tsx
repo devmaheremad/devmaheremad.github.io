@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { isArPath, localePath, UI, type Lang } from "@/lib/i18n";
+import { localePath, UI, type Lang } from "@/lib/i18n";
 
 const ArabicFonts = dynamic(() => import("@/components/ArabicFonts"), { ssr: false });
 
@@ -19,8 +19,6 @@ const T = {
     retry: "حاول مرة أخرى",
   },
 } as const;
-
-export const errorLang = (path: string): Lang => (isArPath(path) ? "ar" : "en");
 
 // The error screen shared by error.tsx (inside the site's header and footer) and global-error.tsx (which replaces the
 // root layout). A plain <a> to the home page: a full load is the safest way out of a broken render.
