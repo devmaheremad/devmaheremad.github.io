@@ -179,8 +179,8 @@ export default function Nav() {
             hidden && !open ? "-translate-y-full" : "translate-y-0"
           } ${scrolled && !open ? "border-line bg-bg/75 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent"}`}
         >
-        <nav className={`flex items-center justify-between px-5 sm:px-10 transition-[padding] duration-500 ${scrolled && !open ? "py-3.5" : "py-5"}`} aria-label="Main">
-          <Link href={isAr ? "/ar/" : "/"} dir="ltr" data-magnetic className="font-display text-xl font-extrabold tracking-tight" aria-label="Maher Almashharawi, home">
+        <nav className={`flex items-center justify-between px-5 sm:px-10 transition-[padding] duration-500 ${scrolled && !open ? "py-3.5" : "py-5"}`} aria-label={isAr ? "التنقل الرئيسي" : "Main"}>
+          <Link href={isAr ? "/ar/" : "/"} dir="ltr" data-magnetic className="font-display text-xl font-extrabold tracking-tight" aria-label={isAr ? "MA. ماهر المشهراوي، الصفحة الرئيسية" : "MA. Maher Almashharawi, home"}>
             MA<span className="text-cyan">.</span>
           </Link>
           <div className="hidden items-center gap-2 whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ink/70 lg:flex">
