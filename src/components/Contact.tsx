@@ -32,7 +32,7 @@ const T = {
   },
 };
 
-export default function Contact({ index = "06", lang = "en" }: { index?: string; lang?: Lang }) {
+export default function Contact({ index = "06", lang = "en", langHref }: { index?: string; lang?: Lang; langHref?: string }) {
   const t = T[lang];
   const ar = lang === "ar";
   const root = useRef<HTMLElement>(null);
@@ -132,7 +132,7 @@ export default function Contact({ index = "06", lang = "en" }: { index?: string;
       </div>
       <div className="mt-24 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>
-          © {new Date().getFullYear()} {t.name} · <LangLink className="hover:text-ink">{t.otherName}</LangLink>
+          © {new Date().getFullYear()} {t.name} · <LangLink className="hover:text-ink" href={langHref}>{t.otherName}</LangLink>
         </span>
         <span className="eyebrow">{t.built}</span>
         <button onClick={() => scrollToId("top")} className="eyebrow text-start sm:text-end">
