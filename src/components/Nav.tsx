@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePagePath } from "@/lib/page-path";
 import { useEffect, useRef, useState } from "react";
 import { gsap, onReady, scramble } from "@/lib/motion";
 import { profile } from "@/content/site";
@@ -59,7 +59,7 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const time = useClock(profile.timezone);
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const isAr = isArPath(pathname);
   const lang: Lang = isAr ? "ar" : "en";
   const inline = inlineLinks(lang, pathname);

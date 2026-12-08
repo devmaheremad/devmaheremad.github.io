@@ -10,9 +10,15 @@ export function localePath(path: string, lang: Lang) {
   return path === "/" ? "/ar/" : `/ar${path}`;
 }
 
+/** Next renders the 404 page (out/404.html) under this route; the static host serves that one file for every missing address. */
+export const NOT_FOUND_PATH = "/_not-found";
+const isNotFound = (p: string) => /(^|\/)_not-found\/?$/.test(p);
+
 /** The same page in the other language, for the language switch. */
 export function counterpart(pathname: string) {
   const p = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  // A missing page has no twin in the other language: the switch goes to that language's home page.
+  if (isNotFound(p)) return isArPath(p) ? "/" : "/ar/";
   if (isArPath(p)) return p.slice(3) || "/";
   return p === "/" ? "/ar/" : `/ar${p}`;
 }
