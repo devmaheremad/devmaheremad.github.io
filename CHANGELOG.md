@@ -6,8 +6,11 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 
 ## [Unreleased]
 
-Branch `audit-fixes-2026-12`: fixes from the 2026-12-08 delivery audit. The motion is unchanged. Visible changes, with
-the owner's OK: the 3D name on portrait screens and the Arabic font in mono labels.
+## [1.0.0] - 2026-12-08
+
+The first tagged release. Fixes from the 2026-12-08 delivery audit, merged from branch `audit-fixes-2026-12` (pull
+request #2). The motion is unchanged. Visible changes, with the owner's OK: the 3D name on portrait screens and the
+Arabic font in mono labels.
 
 ### Added
 - Bilingual 404 page in the site's style, with one `<title>` and a link home in the visitor's language. (NAV-03, TXT-17)
@@ -33,6 +36,7 @@ the owner's OK: the 3D name on portrait screens and the Arabic font in mono labe
 - ESLint 10. (TEST-12)
 - CI lints, typechecks and builds every pull request, and the deploy runs the same checks first. (OPS-14)
 - README: pnpm commands and the checks. (TEST-16)
+- `package.json` version 1.0.0, matching the tag `v1.0.0`. (TEST-15, HAND-13)
 
 ### Fixed
 - Language switch on the 404 page pointed to a missing page. (NAV-02)
@@ -61,5 +65,6 @@ The site as built from 2026-11-03 to 2026-12-03 (`main` at `87705b1`), before an
 - Open Graph images, canonical URLs, structured data, sitemap and robots.
 - Custom domain devmaheremad.com on GitHub Pages.
 
-[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/87705b1...audit-fixes-2026-12
+[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.0.0...main
+[1.0.0]: https://github.com/devmaheremad/devmaheremad.github.io/compare/87705b1...v1.0.0
 [0.1.0]: https://github.com/devmaheremad/devmaheremad.github.io/tree/87705b1
