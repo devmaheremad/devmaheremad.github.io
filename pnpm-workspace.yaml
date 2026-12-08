@@ -1,0 +1,16 @@
+# pnpm settings for this project (pnpm 11+ reads them here, not from package.json).
+# Supply chain (owner's rules, audit rows SECB-18 and SECB-19):
+# - install only versions published at least 3 days ago (4320 minutes);
+# - refuse a version whose publishing trust is weaker than an earlier release's;
+# - run install scripts only for packages named in allowBuilds (none needs one today, so there is no allowBuilds list).
+minimumReleaseAge: 4320
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # Pulled in by eslint-config-next 16.4.5 (lint only, never shipped to the site). pnpm's no-downgrade check rejects
+  # 3.10.1 (weaker publish trust than an earlier release), and 3.10.1 is the last 3.x. Remove when eslint-config-next
+  # moves to 4.x.
+  - eslint-import-resolver-typescript@3.10.1
+
+overrides:
+  # cross-spawn before 7.0.5 has a ReDoS (CVE-2024-21538). cross-env (via @react-three/drei) and eslint ask for ^7.
+  cross-spawn: ^7.0.6
