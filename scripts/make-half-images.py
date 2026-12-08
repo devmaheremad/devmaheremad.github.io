@@ -10,14 +10,13 @@ from pathlib import Path
 from PIL import Image
 
 WORK = Path(__file__).resolve().parent.parent / "public" / "work"
-# Phone captures (-m) are already shown at their own small size; the half copies are not inputs either.
-SKIP_SUFFIXES = ("-m",)
+# Phone captures (-m) get half copies too: the phone frame shows them at about 180 px wide, so 1x screens need half.
 
 
 def main() -> None:
     for src in sorted(WORK.glob("*.webp")):
         stem = src.stem
-        if stem.endswith(SKIP_SUFFIXES) or stem.rsplit("-", 1)[-1].isdigit():
+        if stem.rsplit("-", 1)[-1].isdigit():
             continue
         with Image.open(src) as im:
             w, h = im.size

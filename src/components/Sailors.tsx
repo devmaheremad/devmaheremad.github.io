@@ -5,7 +5,7 @@ import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { sfx } from "@/lib/sound";
 import { sailors, type SailorsProject } from "@/content/sailors";
 import type { Lang } from "@/lib/i18n";
-import { halfSrcSet, SAILORS_FRAME_SIZES } from "@/lib/img";
+import { halfSrcSet, SAILORS_FRAME_SIZES, SAILORS_PHONE_SIZES } from "@/lib/img";
 
 type T = (typeof sailors)["en"];
 
@@ -189,6 +189,8 @@ function Scene({ p, i, n, t }: { p: SailorsProject; i: number; n: number; t: T }
               {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the captures are sized WebP */}
               <img
                 src={p.imageMobile}
+                srcSet={halfSrcSet(p.imageMobile, p.sizeMobile[0])}
+                sizes={SAILORS_PHONE_SIZES}
                 alt={t.phone(p.title)}
                 width={p.sizeMobile[0]}
                 height={p.sizeMobile[1]}

@@ -12,3 +12,6 @@ export const CAPTURE = { width: 1440, height: 900 } as const;
 
 /** The Sailors browser frame: 7 of 12 columns from 1024px up, the page width below. */
 export const SAILORS_FRAME_SIZES = "(min-width: 1024px) 55vw, calc(100vw - 2.5rem)";
+
+/** The Sailors phone frame: 23% of the browser frame, shown from 768px up (hidden below, so never loaded there). */
+export const SAILORS_PHONE_SIZES = "(min-width: 1024px) 13vw, 23vw";

@@ -21,7 +21,8 @@ the owner's OK: the 3D name on portrait screens and the Arabic font in mono labe
 - This changelog and the release plan in `docs/RELEASES.md`. (TEST-15, HAND-13)
 
 ### Changed
-- `srcset`, `sizes`, `width` and `height` on the home page images, with half-size WebP copies. (PERF-04)
+- `srcset`, `sizes`, `width` and `height` on the home page images, with half-size WebP copies, including the three
+  phone captures in the Sailors section. (PERF-04)
 - One definition per font. The 404 and error screens load the Arabic fonts only when needed. (TEST-02)
 - The code of the 404 and error screens loads only where those screens render, not with every page. (NAV-03, NAV-04)
 - The audio context is created on the visitor's first click or tap. Sound stays off on load and starts on that gesture.
