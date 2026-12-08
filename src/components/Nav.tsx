@@ -171,7 +171,9 @@ export default function Nav() {
           e.preventDefault();
           main.focus();
         }}
-        className="sr-only rounded-full bg-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.18em] text-bg focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-[80] focus:px-5 focus:py-3"
+        className={`sr-only rounded-full bg-ink px-5 py-3 text-xs text-bg focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-[80] focus:px-5 focus:py-3 ${
+          isAr ? "font-ar" : "font-mono uppercase tracking-[0.18em]"
+        }`}
       >
         {isAr ? "تخطَّ إلى المحتوى" : "Skip to content"}
       </a>

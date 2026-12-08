@@ -42,6 +42,7 @@ the owner's OK: the 3D name on portrait screens and the Arabic font in mono labe
 - Console warnings: unused font preloads and a GSAP "target not found" on Arabic pages. (TEST-02)
 - With JavaScript off, the loading screen no longer covers the page. (TEST-14)
 - Arabic letters in mono labels render in IBM Plex Sans Arabic instead of an enlarged Arial. (PERF-05)
+- The Arabic skip link uses the Arabic font with no letter spacing; it sits outside the Arabic page wrapper. (A11Y-02)
 
 ## [0.1.0] - 2026-12-03
 
