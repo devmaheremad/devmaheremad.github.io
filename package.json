@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build && node scripts/flatten-segments.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@fontsource/syne": "^5.3.0",
