@@ -94,7 +94,7 @@ export default function DecisionsPage({ lang }: { lang: Lang }) {
           collection({ name: t.title, description: t.description, path: "/decisions/", lang }),
         ]}
       />
-      <main>
+      <main id="main" tabIndex={-1}>
         <PageHero index={t.index} eyebrow={t.eyebrow} title={<Split t={t.h1} />} lead={t.lead} crumbs={[{ name: ui.decisions }]} tone="violet" lang={lang} />
 
         <section className="px-5 py-[12vh] sm:px-10">

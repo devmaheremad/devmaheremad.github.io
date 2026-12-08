@@ -33,7 +33,8 @@ export default function Motion({ children, className }: { children: ReactNode; c
       heroSplits.forEach((s) => s.chars.forEach((c) => c.closest(".text-gradient") && c.classList.add("text-gradient-char")));
       heroChars = heroSplits.flatMap((s) => s.chars);
       if (!reduce) {
-        gsap.set(heroChars, { yPercent: 115, rotate: 7 });
+        // Arabic heroes are not split (no chars): an empty target makes GSAP warn "target not found".
+        if (heroChars.length) gsap.set(heroChars, { yPercent: 115, rotate: 7 });
         gsap.set(HERO_FADE, { opacity: 0, y: 18 });
       }
 
@@ -53,11 +54,13 @@ export default function Motion({ children, className }: { children: ReactNode; c
       });
 
       (rtl ? [] : gsap.utils.toArray<HTMLElement>("[data-rv-words]")).forEach((t) => {
-        // Words stay real text for screen readers (no aria-label on a <p>), and the dim start still passes 3:1 contrast for large text.
+        // Words stay real text for screen readers (no aria-label on a <p>), and the dim start still passes 3:1 contrast for
+        // large text: 0.4 on the dark page (3.3:1), 0.5 on the light one (3.4:1; 0.4 there is 2.6:1).
         const s = new SplitText(t, { type: "words", aria: "none" });
+        const dim = document.documentElement.dataset.theme === "light" ? 0.5 : 0.4;
         gsap.fromTo(
           s.words,
-          { opacity: 0.4 },
+          { opacity: dim },
           { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: t, start: "top 80%", end: "bottom 50%", scrub: true } },
         );
       });
@@ -94,7 +97,7 @@ export default function Motion({ children, className }: { children: ReactNode; c
     // The hero plays once the preloader (first visit) or the page curtain (later visits) is out of the way.
     const stop = onReady(() => {
       if (reduce) return;
-      gsap.to(heroChars, {
+      if (heroChars.length) gsap.to(heroChars, {
         yPercent: 0,
         rotate: 0,
         duration: 1.3,

@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePagePath } from "@/lib/page-path";
 import { useEffect, useRef, useState } from "react";
 import { gsap, onReady, scramble } from "@/lib/motion";
 import { profile } from "@/content/site";
 import { companies } from "@/content/stories";
-import { counterpart, isArPath, localePath, UI, type Lang } from "@/lib/i18n";
+import { counterpart, isArPath, isNotFoundPath, localePath, UI, type Lang } from "@/lib/i18n";
 import ThemeToggle from "@/components/ThemeToggle";
 import SoundToggle from "@/components/SoundToggle";
 import { sfx } from "@/lib/sound";
@@ -54,14 +54,18 @@ function useClock(tz: string) {
 export default function Nav() {
   const bar = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const time = useClock(profile.timezone);
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const isAr = isArPath(pathname);
   const lang: Lang = isAr ? "ar" : "en";
+  // The 404 page does not prefetch: it loads its own copy of the Arabic fonts (ArabicFonts.tsx), so the fonts a
+  // prefetched Arabic page asks for would go unused. PageTransition fetches the page on click instead.
+  const lost = isNotFoundPath(pathname);
   const inline = inlineLinks(lang, pathname);
   const menu = menuLinks(lang, pathname);
   const [menuPath, setMenuPath] = useState(pathname);
@@ -100,7 +104,33 @@ export default function Nav() {
     } else {
       lenis?.start();
       tl.current.timeScale(1.6).reverse();
+      // Closed with Escape or from inside the panel: focus goes back to the menu button, not to the hidden panel.
+      if (panel.current?.contains(document.activeElement)) toggle.current?.focus({ preventScroll: true });
     }
+  }, [open]);
+
+  // While the menu is open, Tab and Shift+Tab cycle through the menu button and the panel's links only.
+  useEffect(() => {
+    if (!open) return;
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !panel.current || !toggle.current) return;
+      const items = [toggle.current, ...panel.current.querySelectorAll<HTMLElement>("a[href], button")];
+      const first = items[0];
+      const last = items[items.length - 1];
+      const at = document.activeElement as HTMLElement | null;
+      if (!at || !items.includes(at)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && at === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && at === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", trap);
+    return () => document.removeEventListener("keydown", trap);
   }, [open]);
 
   useEffect(() => {
@@ -132,18 +162,34 @@ export default function Nav() {
 
   return (
     <>
-      <header ref={bar} className="fixed inset-x-0 top-0 z-[55]">
+      {/* First stop for keyboard users: straight to the page content, past the header (every page's <main id="main">). */}
+      <a
+        href="#main"
+        onClick={(e) => {
+          const main = document.getElementById("main");
+          if (!main) return;
+          e.preventDefault();
+          main.focus();
+        }}
+        className={`sr-only rounded-full bg-ink px-5 py-3 text-xs text-bg focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-[80] focus:px-5 focus:py-3 ${
+          isAr ? "font-ar" : "font-mono uppercase tracking-[0.18em]"
+        }`}
+      >
+        {isAr ? "تخطَّ إلى المحتوى" : "Skip to content"}
+      </a>
+      {/* The bar slides away while scrolling down; it comes back as soon as a control inside it takes keyboard focus. */}
+      <header ref={bar} onFocus={() => setHidden(false)} className="fixed inset-x-0 top-0 z-[55]">
         <div
           className={`transition-[translate,background-color,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(.22,1,.36,1)] border-b ${
             hidden && !open ? "-translate-y-full" : "translate-y-0"
           } ${scrolled && !open ? "border-line bg-bg/75 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent"}`}
         >
-        <nav className={`flex items-center justify-between px-5 sm:px-10 transition-[padding] duration-500 ${scrolled && !open ? "py-3.5" : "py-5"}`} aria-label="Main">
-          <Link href={isAr ? "/ar/" : "/"} dir="ltr" data-magnetic className="font-display text-xl font-extrabold tracking-tight" aria-label="Maher Almashharawi, home">
+        <nav className={`flex items-center justify-between px-5 sm:px-10 transition-[padding] duration-500 ${scrolled && !open ? "py-3.5" : "py-5"}`} aria-label={isAr ? "التنقل الرئيسي" : "Main"}>
+          <Link href={isAr ? "/ar/" : "/"} prefetch={lost ? false : undefined} dir="ltr" data-magnetic className="font-display text-xl font-extrabold tracking-tight" aria-label={isAr ? "MA. ماهر المشهراوي، الصفحة الرئيسية" : "MA. Maher Almashharawi, home"}>
             MA<span className="text-cyan">.</span>
           </Link>
           <div className="hidden items-center gap-2 whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ink/70 lg:flex">
-            <span className="relative mr-1 inline-flex h-2 w-2">
+            <span className="relative me-1 inline-flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
@@ -165,6 +211,9 @@ export default function Nav() {
                   href={l.href}
                   lang={l.lang}
                   hrefLang={l.lang}
+                  // The language switch is fetched on click (PageTransition), so this page does not preload the other
+                  // language's fonts.
+                  prefetch={lost || l.lang !== lang ? false : undefined}
                   data-transition={l.label}
                   aria-current={pathname === l.href ? "page" : undefined}
                   className={`group relative ${l.lang === "ar" ? "font-ar text-sm" : "font-mono text-[0.72rem] uppercase tracking-[0.18em]"}`}
@@ -175,8 +224,8 @@ export default function Nav() {
                 >
                   <span>{l.label}</span>
                   <span
-                    className={`absolute -bottom-1 left-0 h-px w-full bg-ink transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100 ${
-                      pathname === l.href ? "scale-x-100" : "origin-right scale-x-0"
+                    className={`absolute -bottom-1 inset-s-0 h-px w-full bg-ink transition-transform duration-500 group-hover:origin-left rtl:group-hover:origin-right group-hover:scale-x-100 ${
+                      pathname === l.href ? "scale-x-100" : "origin-right rtl:origin-left scale-x-0"
                     }`}
                   />
                 </Link>
@@ -191,6 +240,7 @@ export default function Nav() {
             </li>
             <li>
               <button
+                ref={toggle}
                 onClick={() => {
                   sfx(open ? "menu-close" : "menu-open");
                   setOpen((o) => !o);
@@ -201,18 +251,17 @@ export default function Nav() {
                 data-magnetic
                 className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.18em]"
               >
+                {/* Below 360px the bar has no room for the word: the icon stays, screen readers still hear the word. */}
                 {isAr ? (
-                  <span lang="ar" className="font-ar text-sm">
+                  <span lang="ar" className="font-ar text-sm max-[359px]:sr-only">
                     {open ? "إغلاق" : "القائمة"}
                   </span>
-                ) : open ? (
-                  "Close"
                 ) : (
-                  "Menu"
+                  <span className="max-[359px]:sr-only">{open ? "Close" : "Menu"}</span>
                 )}
                 <span className="relative block h-3 w-6" aria-hidden>
-                  <span className={`absolute left-0 h-px w-full bg-ink transition-transform duration-500 ${open ? "top-1.5 rotate-45" : "top-0.5"}`} />
-                  <span className={`absolute left-0 h-px w-full bg-ink transition-transform duration-500 ${open ? "top-1.5 -rotate-45" : "top-2.5"}`} />
+                  <span className={`absolute inset-s-0 h-px w-full bg-ink transition-transform duration-500 ${open ? "top-1.5 rotate-45" : "top-0.5"}`} />
+                  <span className={`absolute inset-s-0 h-px w-full bg-ink transition-transform duration-500 ${open ? "top-1.5 -rotate-45" : "top-2.5"}`} />
                 </span>
               </button>
             </li>
@@ -233,7 +282,7 @@ export default function Nav() {
         className={`invisible fixed inset-0 z-[54] overflow-y-auto bg-bg-2 ${isAr ? "ar-page ar-sub" : ""}`}
         data-lenis-prevent
       >
-        <div className="pointer-events-none absolute -right-[20vw] -top-[20vh] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgb(var(--glow-cyan)/.18),rgb(var(--glow-violet)/.1)_45%,transparent_70%)] blur-2xl" />
+        <div className="pointer-events-none absolute inset-e-[-20vw] -top-[20vh] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgb(var(--glow-cyan)/.18),rgb(var(--glow-violet)/.1)_45%,transparent_70%)] blur-2xl" />
         <div className="relative grid min-h-full gap-12 px-5 pb-10 pt-28 sm:px-10 lg:grid-cols-12">
           <ol className="lg:col-span-8">
             {menu.map((l, i) => (
@@ -242,6 +291,7 @@ export default function Nav() {
                   href={l.href}
                   lang={l.lang}
                   hrefLang={l.lang}
+                  prefetch={lost || (l.lang && l.lang !== lang) ? false : undefined}
                   tabIndex={open ? 0 : -1}
                   onClick={() => setOpen(false)}
                   data-transition={l.label}
@@ -265,7 +315,7 @@ export default function Nav() {
               <ul className="space-y-2">
                 {companies.map((c) => (
                   <li key={c.slug}>
-                    <Link href={localePath(`/work/${c.slug}/`, lang)} lang="en" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} data-transition={c.name} className="group flex items-baseline gap-3 text-lg">
+                    <Link href={localePath(`/work/${c.slug}/`, lang)} prefetch={lost ? false : undefined} lang="en" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} data-transition={c.name} className="group flex items-baseline gap-3 text-lg">
                       <span className="eyebrow">{c.index}</span>
                       <span className="transition-colors group-hover:text-cyan">{c.name}</span>
                     </Link>

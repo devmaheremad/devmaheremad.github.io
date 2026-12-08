@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap, scrollToId, SplitText } from "@/lib/motion";
 import { profile } from "@/content/site";
 import LangLink from "@/components/LangLink";
-import type { Lang } from "@/lib/i18n";
+import { localePath, type Lang } from "@/lib/i18n";
 
 const T = {
   en: {
@@ -14,6 +15,7 @@ const T = {
     cv: "View CV ↗",
     name: profile.name,
     otherName: "ماهر المشهراوي",
+    privacy: "Privacy",
     built: "Built with Next.js · React Three Fiber · GSAP",
     top: "Back to top ↑",
     cursorWrite: "Write",
@@ -26,13 +28,14 @@ const T = {
     cv: "السيرة الذاتية ↗",
     name: "ماهر المشهراوي",
     otherName: profile.name,
+    privacy: "الخصوصية",
     built: "مبني بـ Next.js · React Three Fiber · GSAP",
     top: "العودة للأعلى ↑",
     cursorWrite: "راسلني",
   },
 };
 
-export default function Contact({ index = "06", lang = "en" }: { index?: string; lang?: Lang }) {
+export default function Contact({ index = "06", lang = "en", langHref }: { index?: string; lang?: Lang; langHref?: string }) {
   const t = T[lang];
   const ar = lang === "ar";
   const root = useRef<HTMLElement>(null);
@@ -76,7 +79,7 @@ export default function Contact({ index = "06", lang = "en" }: { index?: string;
 
   return (
     <footer ref={root} id="contact" data-sound="contact" className="relative overflow-hidden px-5 pb-10 pt-[18vh] sm:px-10">
-      <div className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[90vh] w-[90vh] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgb(var(--glow-cyan)/.22),rgb(var(--glow-violet)/.12)_40%,transparent_70%)] blur-2xl" />
+      <div className="pointer-events-none absolute inset-x-0 -bottom-1/2 mx-auto h-[90vh] w-[90vh] rounded-full bg-[radial-gradient(circle,rgb(var(--glow-cyan)/.22),rgb(var(--glow-violet)/.12)_40%,transparent_70%)] blur-2xl" />
       <p className="ct-in eyebrow mb-8">
         ( {index} ) — {t.label}
       </p>
@@ -124,7 +127,7 @@ export default function Contact({ index = "06", lang = "en" }: { index?: string;
             <li key={l.label}>
               <a href={l.href} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr" className="group relative font-display text-2xl font-bold">
                 {l.label} ↗
-                <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-ink transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
+                <span className="absolute -bottom-1 inset-s-0 h-px w-full origin-right scale-x-0 bg-ink transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
               </a>
             </li>
           ))}
@@ -132,7 +135,11 @@ export default function Contact({ index = "06", lang = "en" }: { index?: string;
       </div>
       <div className="mt-24 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>
-          © {new Date().getFullYear()} {t.name} · <LangLink className="hover:text-ink">{t.otherName}</LangLink>
+          © {new Date().getFullYear()} {t.name} · <LangLink className="hover:text-ink" href={langHref}>{t.otherName}</LangLink> ·{" "}
+          {/* Fetched on click (PageTransition): the footer is on the 404 page too, which must not prefetch (Nav.tsx). */}
+          <Link href={localePath("/privacy/", lang)} prefetch={false} className="hover:text-ink">
+            {t.privacy}
+          </Link>
         </span>
         <span className="eyebrow">{t.built}</span>
         <button onClick={() => scrollToId("top")} className="eyebrow text-start sm:text-end">

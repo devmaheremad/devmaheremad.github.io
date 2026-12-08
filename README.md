@@ -8,7 +8,7 @@ Personal site of a Senior Frontend Engineer (React, Next.js, TypeScript). A stat
 smooth scrolling and scroll-driven animation, kept fast: Lighthouse 90+ performance and 100 accessibility, best practices and SEO.
 
 ## What's inside
-- **WebGL hero** (React Three Fiber + drei): a glass knot with `MeshTransmissionMaterial` refracting the name behind it.
+- **WebGL hero** (React Three Fiber + drei): a glass `</>` code mark with `MeshTransmissionMaterial` refracting the name behind it.
   It follows the pointer; press and hold to "overdrive" it, then the page scrolls to the work.
   Browsers without a real GPU (SwiftShader or llvmpipe, as in Lighthouse or PageSpeed Insights) get a CSS version of the scene instead.
   The scene only renders while the hero is on screen.
@@ -20,9 +20,9 @@ smooth scrolling and scroll-driven animation, kept fast: Lighthouse 90+ performa
   from the first paint; then the mark fills with the progress while a build log ticks off, and the page opens through
   the dot. Later visits in the same tab get a short version; "reduce motion" keeps the fill and fades the page in.
 - **Sound design, made in code** (`src/lib/sound.ts`): every sound is synthesized with the Web Audio API, so there are
-  no audio files to download or license. On by default: it starts by itself as the page opens where the browser allows
-  sound without a gesture, otherwise with the visitor's first click, tap or key press (most browsers allow no sound
-  before that; a note under the switch then says to click anywhere, or to mute it), and the "Sound" switch in the bar
+  no audio files to download or license. On by default, but silent until the visitor's first click, tap or key press:
+  the audio starts with that gesture, never by itself as the page opens (a note under the switch says to click
+  anywhere, or to mute it), and the "Sound" switch in the bar
   (a speaker that shows waves or a cross) mutes it (saved). One palette
   (A minor pentatonic, soft sines and glassy FM bells in a short reverb) over a barely audible ambient bed of pure sines
   that brightens a little in the light theme. Hover ticks and click taps, a soft breath of air that follows the scroll
@@ -39,13 +39,25 @@ smooth scrolling and scroll-driven animation, kept fast: Lighthouse 90+ performa
 - **Static export** (`output: "export"`), deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Run locally
+Needs Node.js 26 and pnpm 12 (the exact version is pinned in `package.json`, `packageManager`).
+No environment variables or secrets are needed: the site is a static export.
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
+
+## Checks and build
+- `pnpm lint`: ESLint, no warnings allowed.
+- `pnpm typecheck`: route types (`next typegen`), then `tsc --noEmit`.
+- `pnpm build`: the static export in `out/`.
+
+`.github/workflows/ci.yml` runs all three on every pull request, and `deploy.yml` runs them again before each deploy.
+The supply-chain settings (minimum release age, trust policy, overrides) are in `pnpm-workspace.yaml`.
+Releases, tags and rollback: `docs/RELEASES.md`.
 
 ## Scripts
 - `python scripts/capture.py [name ...]` refreshes the project screenshots in `public/work/` with headless Edge.
+- `python scripts/make-half-images.py` makes the half-width copies of those screenshots for `srcset` (needs Pillow).
 - `scripts/brand/` holds the HTML sources of the link previews (`og-en.html`, `og-ar.html`) and the "M." icon
   (`icon.html`, `icon-square.html` for Apple). Render them with headless Edge at 1200×630 or 512×512; the icon becomes
   `src/app/favicon.ico` (16, 32, 48), `src/app/icon.png` (192) and `src/app/apple-icon.png` (180, from the square one).

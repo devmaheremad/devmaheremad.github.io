@@ -16,7 +16,7 @@ export default function Home() {
   const c = homeContent("en");
   return (
     <>
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero intro={c.intro} />
         <Manifesto text={c.manifesto} />
         <Stats items={c.stats} />

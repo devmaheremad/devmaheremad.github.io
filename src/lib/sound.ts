@@ -3,10 +3,9 @@
 import { useSyncExternalStore } from "react";
 
 // Sound design, synthesized with the Web Audio API: no audio files, nothing to download, nothing to license.
-// On by default (owner, 2026-11-24); the switch in the bar turns it off, and that choice is saved. It tries to start by
-// itself as the page opens, which works where the browser allows sound without a gesture (autoplay allowed for the
-// site). Most browsers don't by default, and no page can get around that: there it starts with the visitor's first
-// click, tap or key press.
+// On by default (owner, 2026-11-24); the switch in the bar turns it off, and that choice is saved. Nothing plays as the
+// page opens: the audio context is created with the visitor's first click, tap or key press (owner, 2026-12-08: no
+// autoplay), so the browser never refuses it and never warns in the console.
 //
 // One palette for the whole site: A minor pentatonic, soft sines and glassy FM bells in a little reverb, under a quiet
 // ambient pad (the site's own sound). Each homepage section has its own cue; scrolling adds a breath of air that
@@ -37,8 +36,6 @@ type Ctx = {
 let enabled = false;
 let loaded = false;
 let c: Ctx | null = null;
-// A bare context made as the page opens, to see whether the browser lets sound start without a gesture.
-let probe: AudioContext | null = null;
 
 function read() {
   if (!loaded) {
@@ -163,30 +160,6 @@ function running() {
   return enabled && c && c.ac.state === "running" ? c : null;
 }
 
-// Try to start without a gesture, as the page opens. Where the browser allows it (autoplay allowed for the site) the
-// sound simply plays. Most browsers hold it back by default, and no page can get around that: there the probe waits
-// and the first click, tap or key press starts the sound (unlockSound). Firefox can say beforehand that it will
-// refuse, which spares the console warning there.
-export function autoStartSound() {
-  if (!read() || c || probe) return;
-  const nav = navigator as Navigator & { getAutoplayPolicy?: (type: "audiocontext") => string };
-  try {
-    if (nav.getAutoplayPolicy?.("audiocontext") === "disallowed") return;
-  } catch {}
-  const ac = new AudioContext({ latencyHint: "interactive" });
-  probe = ac;
-  const go = () => {
-    if (probe !== ac || c) return;
-    probe = null;
-    if (!enabled) return void ac.close().catch(() => {});
-    c = build(ac);
-    fadeIn(c);
-    window.dispatchEvent(new Event(EVENT));
-  };
-  if (ac.state === "running") go();
-  else ac.resume().then(go, () => {});
-}
-
 function fadeIn(x: Ctx) {
   const t = x.ac.currentTime;
   x.pad.gain.cancelScheduledValues(t);
@@ -201,11 +174,6 @@ export function unlockSound() {
     // A context made outside a gesture the browser counts is held back and can refuse to start later, even inside one
     // (Chromium's strict autoplay mode does). The start of a touch doesn't count, only its end, so wait for that.
     if (navigator.userActivation?.isActive === false) return;
-    // The probe made as the page opened is one of those: drop it and build afresh inside the gesture.
-    if (probe) {
-      probe.close().catch(() => {});
-      probe = null;
-    }
     c = build();
   }
   if (c.ac.state !== "running") c.ac.resume().catch(() => {});
@@ -223,10 +191,6 @@ export function setSound(on: boolean) {
     unlockSound();
     window.setTimeout(() => sfx("on"), 60);
     return;
-  }
-  if (probe) {
-    probe.close().catch(() => {});
-    probe = null;
   }
   if (c) {
     const t = c.ac.currentTime;

@@ -40,14 +40,14 @@ export default function Experience({ items, lang = "en" }: { items: Job[]; lang?
   return (
     <section ref={root} id="experience" data-sound="experience" className="px-5 py-[16vh] sm:px-10">
       <p className="eyebrow mb-6">( 06 ) — {t.label}</p>
-      <h2 className="mb-16 font-display text-[clamp(3rem,9vw,9rem)] font-extrabold leading-[0.85] tracking-tighter">
+      <h2 className="mb-16 font-display text-[clamp(2.4rem,min(calc((100vw_-_2.5rem)/6.6),max(3rem,9vw)),9rem)] font-extrabold leading-[0.85] tracking-tighter">
         {t.h2[0]}
         <span className="text-gradient">{t.h2[1]}</span>
       </h2>
       <ol>
         {items.map((x) => (
           <li key={x.company} className="xp-item relative grid gap-6 py-10 md:grid-cols-12">
-            <span className="xp-line absolute left-0 right-0 top-0 h-px origin-left bg-line rtl:origin-right" />
+            <span className="xp-line absolute inset-x-0 top-0 h-px origin-left bg-line rtl:origin-right" />
             <div className="md:col-span-4">
               <p className="xp-in eyebrow">{x.period}</p>
               <h3 lang="en" className="xp-in mt-3 font-display text-3xl font-bold sm:text-4xl">

@@ -47,6 +47,8 @@ export default function PageTransition() {
       }
       e.preventDefault();
       const to = url.pathname + url.search + url.hash;
+      // Start fetching now, while the curtain closes (the language switch is not prefetched).
+      router.prefetch(to);
       if (prefersReducedMotion() || covering.current) {
         router.push(to, { scroll: false });
         return;

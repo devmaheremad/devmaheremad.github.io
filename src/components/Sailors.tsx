@@ -5,6 +5,7 @@ import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { sfx } from "@/lib/sound";
 import { sailors, type SailorsProject } from "@/content/sailors";
 import type { Lang } from "@/lib/i18n";
+import { halfSrcSet, SAILORS_FRAME_SIZES, SAILORS_PHONE_SIZES } from "@/lib/img";
 
 type T = (typeof sailors)["en"];
 
@@ -41,10 +42,11 @@ export default function Sailors({ lang = "en" }: { lang?: Lang }) {
           const [shot] = q(".sl-shot");
           const [pview] = q(".sl-pview");
           const [pshot] = q(".sl-pshot");
-          const beats = q(".sl-beat");
+          const beats = q(".sl-beat-text");
           const hasBefore = q(".sl-before").length > 0;
-          // The first beat is lit from the start; the others wait for their turn.
-          gsap.set(beats.slice(1), { opacity: 0.28 });
+          // The first beat is lit from the start; the others wait for their turn. Only the text dims, and only to 60%,
+          // the lowest that keeps 4.5:1 in both themes; the small labels stay at full strength.
+          gsap.set(beats.slice(1), { opacity: 0.6 });
           const tl = gsap.timeline({
             defaults: { ease: "none" },
             scrollTrigger: {
@@ -147,7 +149,7 @@ function Scene({ p, i, n, t }: { p: SailorsProject; i: number; n: number; t: T }
             {p.beats.map((b) => (
               <li key={b.label} className="sl-beat border-s border-line ps-5">
                 <p className="eyebrow mb-1.5">{b.label}</p>
-                <p className="text-[0.97rem] leading-relaxed">{b.text}</p>
+                <p className="sl-beat-text text-[0.97rem] leading-relaxed">{b.text}</p>
               </li>
             ))}
           </ol>
@@ -155,7 +157,7 @@ function Scene({ p, i, n, t }: { p: SailorsProject; i: number; n: number; t: T }
             // Shown only with reduced motion (globals.css), where the old page does not lift away inside the frame.
             <figure className="sl-before-still mt-6 hidden max-w-[260px]">
               {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the captures are sized WebP */}
-              <img src={p.before.image} alt="" width={1080} height={675} loading="lazy" decoding="async" className="w-full rounded-lg border border-line" />
+              <img src={p.before.image} srcSet={halfSrcSet(p.before.image, 1080)} sizes="260px" alt="" width={1080} height={675} loading="lazy" decoding="async" className="w-full rounded-lg border border-line" />
               <figcaption className="mt-2 text-xs text-muted">{p.before.caption}</figcaption>
             </figure>
           )}
@@ -187,6 +189,8 @@ function Scene({ p, i, n, t }: { p: SailorsProject; i: number; n: number; t: T }
               {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the captures are sized WebP */}
               <img
                 src={p.imageMobile}
+                srcSet={halfSrcSet(p.imageMobile, p.sizeMobile[0])}
+                sizes={SAILORS_PHONE_SIZES}
                 alt={t.phone(p.title)}
                 width={p.sizeMobile[0]}
                 height={p.sizeMobile[1]}
@@ -216,7 +220,7 @@ function Browser({ p, t }: { p: SailorsProject; t: T }) {
         {p.before && (
           <span className="relative inline-grid font-mono text-[0.66rem] uppercase tracking-[0.16em]">
             <span className="sl-state-before col-start-1 row-start-1 text-muted">{t.before}</span>
-            <span className="sl-state-now col-start-1 row-start-1 text-cyan opacity-0">{t.after}</span>
+            <span className="sl-state-now col-start-1 row-start-1 text-cyan-on-2 opacity-0">{t.after}</span>
           </span>
         )}
         <span aria-hidden className="sl-progress absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-gradient-to-r from-cyan to-violet" />
@@ -225,6 +229,8 @@ function Browser({ p, t }: { p: SailorsProject; t: T }) {
         {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the captures are sized WebP */}
         <img
           src={p.image}
+          srcSet={halfSrcSet(p.image, p.size[0])}
+          sizes={SAILORS_FRAME_SIZES}
           alt={t.shot(p.title)}
           width={p.size[0]}
           height={p.size[1]}
@@ -239,6 +245,8 @@ function Browser({ p, t }: { p: SailorsProject; t: T }) {
               {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the captures are sized WebP */}
               <img
                 src={p.before.image}
+                srcSet={halfSrcSet(p.before.image, 1080)}
+                sizes={SAILORS_FRAME_SIZES}
                 alt={p.before.caption}
                 width={1080}
                 height={675}

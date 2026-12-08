@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, JetBrains_Mono, Syne } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -10,12 +9,9 @@ import PageTransition from "@/components/PageTransition";
 import LangSync from "@/components/LangSync";
 import SoundFx from "@/components/SoundFx";
 import { profile } from "@/content/site";
-import { NAME_VARIANTS } from "@/lib/seo";
+import { NAME_VARIANTS, SITE_DESCRIPTION } from "@/lib/seo";
 import { THEME_BG, THEME_SCRIPT } from "@/lib/theme-script";
-
-const display = Syne({ variable: "--font-display", subsets: ["latin"], weight: ["600", "700", "800"] });
-const body = Inter_Tight({ variable: "--font-body", subsets: ["latin"] });
-const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
+import { body, display, mono } from "@/lib/fonts";
 
 const SITE = "https://devmaheremad.com";
 const HANDLE = "devmaheremad";
@@ -23,7 +19,7 @@ const HANDLE = "devmaheremad";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: `${profile.name} (${HANDLE}) — ${profile.role}`, template: `%s — ${profile.name}` },
-  description: "Senior Frontend Engineer with 5+ years building fast, accessible React and Next.js products for SaaS, e-commerce and booking. Remote, hybrid or on-site.",
+  description: SITE_DESCRIPTION,
   applicationName: profile.name,
   authors: [{ name: profile.name, url: SITE }],
   creator: profile.name,
@@ -39,6 +35,8 @@ export const metadata: Metadata = {
     username: HANDLE,
     url: "/",
     siteName: profile.name,
+    locale: "en_US",
+    alternateLocale: ["ar_AR"],
   },
   twitter: { card: "summary_large_image", creator: `@${HANDLE}` },
 };
@@ -122,6 +120,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* Without JavaScript the loading screen would never lift: hide it so the page itself shows. */}
+        <noscript dangerouslySetInnerHTML={{ __html: "<style>[data-preloader]{display:none!important}</style>" }} />
       </head>
       <body>
         {profile.links.map((l) => (

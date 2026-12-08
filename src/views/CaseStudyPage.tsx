@@ -89,7 +89,7 @@ export default function CaseStudyPage({ slug, lang }: { slug: string; lang: Lang
           article({ headline: cs.title, description: cs.outcome, path, about: c.name, lang }),
         ]}
       />
-      <main>
+      <main id="main" tabIndex={-1}>
         <PageHero
           index={n}
           eyebrow={t.eyebrow(n, cs.kicker)}
@@ -150,9 +150,10 @@ export default function CaseStudyPage({ slug, lang }: { slug: string; lang: Lang
 
         <section data-hscroll className="relative overflow-hidden lg:h-[100svh]">
           <div className="px-5 pt-[8vh] sm:px-10 lg:absolute lg:inset-x-0 lg:top-0">
-            <p className="eyebrow">
+            {/* The section's heading (h1 -> h2 -> the steps' h3), styled as the eyebrow it always was. */}
+            <h2 className="eyebrow">
               ( {cs.options ? "03" : "02"} ) — {t.did}
-            </p>
+            </h2>
           </div>
           <div data-hscroll-track className="flex flex-col gap-6 px-5 py-10 sm:px-10 lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-10 lg:py-0">
             {cs.steps.map((s, k) => (

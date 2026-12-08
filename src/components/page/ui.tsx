@@ -116,7 +116,7 @@ export function SectionHead({ index, label, title, aside }: { index: string; lab
         <p data-rv className="eyebrow mb-6">
           ( {index} ) — {label}
         </p>
-        <h2 data-rv-lines className="font-display text-[clamp(2.6rem,7vw,7rem)] font-extrabold leading-[0.9] tracking-tighter">
+        <h2 data-rv-lines className="font-display text-[clamp(2rem,min(calc((100vw_-_2.5rem)/8.3),max(2.6rem,7vw)),7rem)] font-extrabold leading-[0.9] tracking-tighter">
           {title}
         </h2>
       </div>
@@ -206,7 +206,8 @@ function Beat({ label, text, strong }: { label: string; text: string; strong?: b
 }
 
 // A compact story card for grids: links to the full story on its company page.
-export function StoryCard({ story, n, lang = "en" }: { story: Story; n?: number; lang?: Lang }) {
+// `heading`: h2 where the cards sit right under the page's h1 (the stories page), h3 under a section heading.
+export function StoryCard({ story, n, lang = "en", heading: H = "h3" }: { story: Story; n?: number; lang?: Lang; heading?: "h2" | "h3" }) {
   const { companyBySlug, storyHref } = getContent(lang);
   const t = UI[lang];
   const c = companyBySlug(story.company);
@@ -222,7 +223,7 @@ export function StoryCard({ story, n, lang = "en" }: { story: Story; n?: number;
         <span className="eyebrow">{n !== undefined ? t.storyLabel(n) : c.short}</span>
         <span className="eyebrow">{c.name}</span>
       </div>
-      <h3 className="mt-8 font-display text-2xl font-bold leading-tight tracking-tight">{story.title}</h3>
+      <H className="mt-8 font-display text-2xl font-bold leading-tight tracking-tight">{story.title}</H>
       <p className="mt-4 text-[0.95rem] leading-relaxed text-ink/70">{story.problem}</p>
       <p className="mt-4 text-[0.95rem] leading-relaxed">
         <span className="text-gradient font-semibold">{t.resultShort}</span>

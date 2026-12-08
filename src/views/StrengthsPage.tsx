@@ -43,7 +43,7 @@ export default function StrengthsPage({ lang }: { lang: Lang }) {
           collection({ name: ui.strengths, description: t.description, path: "/strengths/", lang }),
         ]}
       />
-      <main>
+      <main id="main" tabIndex={-1}>
         <PageHero
           index="06"
           eyebrow={t.eyebrow}

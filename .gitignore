@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local tooling output (not published)
+graphify-out/
+# audit workbook and evidence stay local: the workbook is a copy of the private kit
+docs/audits/

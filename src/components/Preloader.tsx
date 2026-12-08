@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePagePath } from "@/lib/page-path";
 import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion, READY_EVENT } from "@/lib/motion";
 import { isArPath } from "@/lib/i18n";
@@ -32,7 +32,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 // The page loads like a build: a layout grid drops in and the "M." outline draws itself (CSS, from the first paint);
 // then the mark fills with the progress while a build log ticks off, the dot lands, and the page opens through the dot.
 export default function Preloader() {
-  const isAr = isArPath(usePathname());
+  const isAr = isArPath(usePagePath());
   const t = isAr ? T.ar : T.en;
   const root = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLSpanElement>(null);

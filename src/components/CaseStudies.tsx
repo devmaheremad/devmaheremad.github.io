@@ -75,14 +75,14 @@ export default function CaseStudies({ items, lang = "en" }: { items: CaseStudy[]
   return (
     <section ref={root} id="case-studies" data-sound="case-studies" className="px-5 py-[16vh] sm:px-10">
       <p className="eyebrow mb-6">( 05 ) — {t.label}</p>
-      <h2 className="mb-16 font-display text-[clamp(3rem,9vw,9rem)] font-extrabold leading-[0.85] tracking-tighter">
+      <h2 className="mb-16 font-display text-[clamp(2.4rem,min(calc((100vw_-_2.5rem)/6.6),max(3rem,9vw)),9rem)] font-extrabold leading-[0.85] tracking-tighter">
         {t.h2[0]}
         <span className="text-gradient">{t.h2[1]}</span>
       </h2>
       <ol>
         {items.map((c, i) => (
           <li key={c.slug} id={`case-${c.slug}`} className="cs-item relative grid gap-8 py-12 md:grid-cols-12">
-            <span className="cs-line absolute left-0 right-0 top-0 h-px origin-left bg-line rtl:origin-right" />
+            <span className="cs-line absolute inset-x-0 top-0 h-px origin-left bg-line rtl:origin-right" />
             <div className="md:col-span-5">
               <p className="cs-in eyebrow">
                 {t.case} {String(i + 1).padStart(2, "0")}
