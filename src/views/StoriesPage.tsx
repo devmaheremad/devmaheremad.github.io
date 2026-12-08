@@ -48,7 +48,7 @@ export default function StoriesPage({ lang }: { lang: Lang }) {
           collection({ name: t.title, description, path: "/stories/", lang }),
         ]}
       />
-      <main>
+      <main id="main" tabIndex={-1}>
         <PageHero
           index={String(stories.length)}
           eyebrow={t.eyebrow(stories.length, companies.length)}

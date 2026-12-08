@@ -89,7 +89,7 @@ export default function CaseStudyPage({ slug, lang }: { slug: string; lang: Lang
           article({ headline: cs.title, description: cs.outcome, path, about: c.name, lang }),
         ]}
       />
-      <main>
+      <main id="main" tabIndex={-1}>
         <PageHero
           index={n}
           eyebrow={t.eyebrow(n, cs.kicker)}

@@ -77,7 +77,7 @@ export default function CompanyPage({ slug, lang }: { slug: string; lang: Lang }
           article({ headline: `${c.name}: ${c.headline}`, description: clip(c.intro, 200), path, about: c.name, lang }),
         ]}
       />
-      <main>
+      <main id="main" tabIndex={-1}>
         <PageHero
           index={c.index}
           eyebrow={t.chapter(c.index, c.period)}

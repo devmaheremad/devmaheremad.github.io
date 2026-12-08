@@ -53,7 +53,7 @@ export default function ArabicHome() {
           },
         ]}
       />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero lang="ar" intro={c.intro} />
         <Manifesto lang="ar" text={c.manifesto} />
         <Stats items={c.stats} />

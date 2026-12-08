@@ -49,7 +49,7 @@ export default function CaseStudiesIndex({ lang }: { lang: Lang }) {
           collection({ name: ui.caseStudies, description: t.description, path: "/case-studies/", lang }),
         ]}
       />
-      <main>
+      <main id="main" tabIndex={-1}>
         <PageHero
           index={t.index}
           eyebrow={t.eyebrow}

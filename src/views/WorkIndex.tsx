@@ -47,7 +47,7 @@ export default function WorkIndex({ lang }: { lang: Lang }) {
           collection({ name: ui.chapters, description: t.description, path: "/work/", lang }),
         ]}
       />
-      <main>
+      <main id="main" tabIndex={-1}>
         <PageHero index="03" eyebrow={t.eyebrow} title={<Split t={t.h1} />} lead={t.lead} crumbs={[{ name: ui.chapters }]} lang={lang} />
 
         <section className="px-5 pb-[14vh] sm:px-10">

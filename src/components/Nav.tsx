@@ -132,7 +132,21 @@ export default function Nav() {
 
   return (
     <>
-      <header ref={bar} className="fixed inset-x-0 top-0 z-[55]">
+      {/* First stop for keyboard users: straight to the page content, past the header (every page's <main id="main">). */}
+      <a
+        href="#main"
+        onClick={(e) => {
+          const main = document.getElementById("main");
+          if (!main) return;
+          e.preventDefault();
+          main.focus();
+        }}
+        className="sr-only rounded-full bg-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.18em] text-bg focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[80] focus:px-5 focus:py-3"
+      >
+        {isAr ? "تخطَّ إلى المحتوى" : "Skip to content"}
+      </a>
+      {/* The bar slides away while scrolling down; it comes back as soon as a control inside it takes keyboard focus. */}
+      <header ref={bar} onFocus={() => setHidden(false)} className="fixed inset-x-0 top-0 z-[55]">
         <div
           className={`transition-[translate,background-color,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(.22,1,.36,1)] border-b ${
             hidden && !open ? "-translate-y-full" : "translate-y-0"
