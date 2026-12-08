@@ -10,6 +10,8 @@
   --muted: #8b8b95;
   --line: rgba(236, 235, 230, 0.1);
   --cyan: #4cc3ff;
+  /* Cyan for small text on --bg-2 (the browser frame's address bar). */
+  --cyan-on-2: #4cc3ff;
   --violet: #b69cff;
   --accent: linear-gradient(100deg, var(--cyan), var(--violet));
   /* Glows and light pools, as "r g b" so they take any alpha: rgb(var(--glow-cyan) / 0.2). */
@@ -30,6 +32,8 @@
   --muted: #5d5d68;
   --line: rgba(17, 17, 22, 0.12);
   --cyan: #0570b0;
+  /* --cyan is 4.2:1 on --bg-2; this one is 5.2:1, for small text there. */
+  --cyan-on-2: #04619a;
   --violet: #6b47d6;
   --glow-cyan: 40 160 235;
   --glow-violet: 140 110 240;
@@ -45,6 +49,7 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-cyan: var(--cyan);
+  --color-cyan-on-2: var(--cyan-on-2);
   --color-violet: var(--violet);
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono);
