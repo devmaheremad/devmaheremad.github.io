@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, onReady, scramble } from "@/lib/motion";
 import { profile } from "@/content/site";
 import { companies } from "@/content/stories";
-import { counterpart, isArPath, localePath, UI, type Lang } from "@/lib/i18n";
+import { counterpart, isArPath, isNotFoundPath, localePath, UI, type Lang } from "@/lib/i18n";
 import ThemeToggle from "@/components/ThemeToggle";
 import SoundToggle from "@/components/SoundToggle";
 import { sfx } from "@/lib/sound";
@@ -63,6 +63,9 @@ export default function Nav() {
   const pathname = usePagePath();
   const isAr = isArPath(pathname);
   const lang: Lang = isAr ? "ar" : "en";
+  // The 404 page does not prefetch: it loads its own copy of the Arabic fonts (ArabicFonts.tsx), so the fonts a
+  // prefetched Arabic page asks for would go unused. PageTransition fetches the page on click instead.
+  const lost = isNotFoundPath(pathname);
   const inline = inlineLinks(lang, pathname);
   const menu = menuLinks(lang, pathname);
   const [menuPath, setMenuPath] = useState(pathname);
@@ -180,7 +183,7 @@ export default function Nav() {
           } ${scrolled && !open ? "border-line bg-bg/75 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent"}`}
         >
         <nav className={`flex items-center justify-between px-5 sm:px-10 transition-[padding] duration-500 ${scrolled && !open ? "py-3.5" : "py-5"}`} aria-label={isAr ? "التنقل الرئيسي" : "Main"}>
-          <Link href={isAr ? "/ar/" : "/"} dir="ltr" data-magnetic className="font-display text-xl font-extrabold tracking-tight" aria-label={isAr ? "MA. ماهر المشهراوي، الصفحة الرئيسية" : "MA. Maher Almashharawi, home"}>
+          <Link href={isAr ? "/ar/" : "/"} prefetch={lost ? false : undefined} dir="ltr" data-magnetic className="font-display text-xl font-extrabold tracking-tight" aria-label={isAr ? "MA. ماهر المشهراوي، الصفحة الرئيسية" : "MA. Maher Almashharawi, home"}>
             MA<span className="text-cyan">.</span>
           </Link>
           <div className="hidden items-center gap-2 whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ink/70 lg:flex">
@@ -206,6 +209,9 @@ export default function Nav() {
                   href={l.href}
                   lang={l.lang}
                   hrefLang={l.lang}
+                  // The language switch is fetched on click (PageTransition), so this page does not preload the other
+                  // language's fonts.
+                  prefetch={lost || l.lang !== lang ? false : undefined}
                   data-transition={l.label}
                   aria-current={pathname === l.href ? "page" : undefined}
                   className={`group relative ${l.lang === "ar" ? "font-ar text-sm" : "font-mono text-[0.72rem] uppercase tracking-[0.18em]"}`}
@@ -283,6 +289,7 @@ export default function Nav() {
                   href={l.href}
                   lang={l.lang}
                   hrefLang={l.lang}
+                  prefetch={lost || (l.lang && l.lang !== lang) ? false : undefined}
                   tabIndex={open ? 0 : -1}
                   onClick={() => setOpen(false)}
                   data-transition={l.label}
@@ -306,7 +313,7 @@ export default function Nav() {
               <ul className="space-y-2">
                 {companies.map((c) => (
                   <li key={c.slug}>
-                    <Link href={localePath(`/work/${c.slug}/`, lang)} lang="en" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} data-transition={c.name} className="group flex items-baseline gap-3 text-lg">
+                    <Link href={localePath(`/work/${c.slug}/`, lang)} prefetch={lost ? false : undefined} lang="en" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} data-transition={c.name} className="group flex items-baseline gap-3 text-lg">
                       <span className="eyebrow">{c.index}</span>
                       <span className="transition-colors group-hover:text-cyan">{c.name}</span>
                     </Link>

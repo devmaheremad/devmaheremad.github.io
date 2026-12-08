@@ -53,6 +53,7 @@ export default function NotFoundView() {
       </main>
       <Link
         href={localePath("/", lang)}
+        prefetch={false}
         data-transition={UI[lang].home}
         data-cursor={UI[lang].cursorNext}
         className="sweep group block border-y border-line px-5 py-16 sm:px-10 sm:py-24"
