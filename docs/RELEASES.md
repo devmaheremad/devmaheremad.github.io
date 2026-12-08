@@ -1,6 +1,6 @@
 # Releases and version tags
 
-Status: **Proposed** (audit row HAND-13, 2026-12-08). No tag has been created yet.
+Status: **Active** (audit rows TEST-15, HAND-13). First tag: `v1.0.0`, 2026-12-08, approved by the owner.
 
 ## Version numbers
 
@@ -16,9 +16,9 @@ The site has no public API, so the version describes what a visitor or a link se
 
 ## The first tag: v1.0.0
 
-`main` today (`87705b1`) is recorded as 0.1.0 in `CHANGELOG.md`. There is no tag for it, and none is needed.
+`main` at `87705b1` is recorded as 0.1.0 in `CHANGELOG.md`. There is no tag for it, and none is needed.
 
-Tag `v1.0.0` once all of these are true:
+`v1.0.0` was tagged once all of these were true:
 1. The owner has reviewed branch `audit-fixes-2026-12` and merged it into `main`.
 2. GitHub Pages has deployed that merge, and the live site passes a quick check:
    - home, a case study, an Arabic page and a 404 load with no console errors.
@@ -27,7 +27,7 @@ Tag `v1.0.0` once all of these are true:
    - the `[Unreleased]` heading in `CHANGELOG.md` renamed to `[1.0.0] - <date>`, with a new empty `[Unreleased]` above
      it.
 
-Commands, for the owner to run then (not run yet):
+Commands used, after the release commit was merged and deployed:
 ```
 git switch main
 git pull
