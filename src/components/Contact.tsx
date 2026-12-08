@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap, scrollToId, SplitText } from "@/lib/motion";
 import { profile } from "@/content/site";
 import LangLink from "@/components/LangLink";
-import type { Lang } from "@/lib/i18n";
+import { localePath, type Lang } from "@/lib/i18n";
 
 const T = {
   en: {
@@ -14,6 +15,7 @@ const T = {
     cv: "View CV ↗",
     name: profile.name,
     otherName: "ماهر المشهراوي",
+    privacy: "Privacy",
     built: "Built with Next.js · React Three Fiber · GSAP",
     top: "Back to top ↑",
     cursorWrite: "Write",
@@ -26,6 +28,7 @@ const T = {
     cv: "السيرة الذاتية ↗",
     name: "ماهر المشهراوي",
     otherName: profile.name,
+    privacy: "الخصوصية",
     built: "مبني بـ Next.js · React Three Fiber · GSAP",
     top: "العودة للأعلى ↑",
     cursorWrite: "راسلني",
@@ -132,7 +135,11 @@ export default function Contact({ index = "06", lang = "en", langHref }: { index
       </div>
       <div className="mt-24 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>
-          © {new Date().getFullYear()} {t.name} · <LangLink className="hover:text-ink" href={langHref}>{t.otherName}</LangLink>
+          © {new Date().getFullYear()} {t.name} · <LangLink className="hover:text-ink" href={langHref}>{t.otherName}</LangLink> ·{" "}
+          {/* Fetched on click (PageTransition): the footer is on the 404 page too, which must not prefetch (Nav.tsx). */}
+          <Link href={localePath("/privacy/", lang)} prefetch={false} className="hover:text-ink">
+            {t.privacy}
+          </Link>
         </span>
         <span className="eyebrow">{t.built}</span>
         <button onClick={() => scrollToId("top")} className="eyebrow text-start sm:text-end">

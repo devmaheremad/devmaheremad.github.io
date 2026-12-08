@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/strengths/", 0.8],
     ["/decisions/", 0.8],
     ["/stories/", 0.8],
+    ["/privacy/", 0.3],
   ];
   const ar = (path: string) => (path === "/" ? "/ar/" : `/ar${path}`);
   return pages.flatMap(([path, priority]) => {
