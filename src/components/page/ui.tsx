@@ -116,7 +116,7 @@ export function SectionHead({ index, label, title, aside }: { index: string; lab
         <p data-rv className="eyebrow mb-6">
           ( {index} ) — {label}
         </p>
-        <h2 data-rv-lines className="font-display text-[clamp(2.6rem,7vw,7rem)] font-extrabold leading-[0.9] tracking-tighter">
+        <h2 data-rv-lines className="font-display text-[clamp(2rem,min(calc((100vw_-_2.5rem)/8.3),max(2.6rem,7vw)),7rem)] font-extrabold leading-[0.9] tracking-tighter">
           {title}
         </h2>
       </div>

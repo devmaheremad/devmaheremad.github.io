@@ -103,7 +103,7 @@ export default function Work({ groups, lang = "en" }: { groups: { title: string;
       <div className="mb-14 flex items-end justify-between gap-6">
         <div>
           <p className="eyebrow mb-6">( 04 ) — {t.label}</p>
-          <h2 className="font-display text-[clamp(3rem,9vw,9rem)] font-extrabold leading-[0.85] tracking-tighter">
+          <h2 className="font-display text-[clamp(2.4rem,min(calc((100vw_-_2.5rem)/6.6),max(3rem,9vw)),9rem)] font-extrabold leading-[0.85] tracking-tighter">
             {t.title}
             <span className="text-gradient">.</span>
           </h2>

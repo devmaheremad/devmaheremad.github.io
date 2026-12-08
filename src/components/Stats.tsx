@@ -37,7 +37,8 @@ export default function Stats({ items }: { items: Stat[] }) {
       <ul className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 xl:grid-cols-5">
         {items.map((s) => (
           <li key={s.label} className="st-item">
-            <p className="font-display text-[clamp(2.6rem,5vw,4.8rem)] font-extrabold leading-none tracking-tight">
+            {/* Below ~414px the widest figure ("95%+", 4.1 font-sizes) is sized to its half of the row; above that, as before. */}
+            <p className="font-display text-[clamp(1.75rem,min(calc((100vw_-_4.5rem)/8.4),max(2.6rem,5vw)),4.8rem)] font-extrabold leading-none tracking-tight">
               {/* Left to right on the Arabic page too, or "5+" would read "+5". */}
               <bdi dir="ltr">
                 <span className="text-gradient">{s.prefix}</span>

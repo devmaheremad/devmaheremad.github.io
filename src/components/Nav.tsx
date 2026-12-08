@@ -243,18 +243,17 @@ export default function Nav() {
                 data-magnetic
                 className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.18em]"
               >
+                {/* Below 360px the bar has no room for the word: the icon stays, screen readers still hear the word. */}
                 {isAr ? (
-                  <span lang="ar" className="font-ar text-sm">
+                  <span lang="ar" className="font-ar text-sm max-[359px]:sr-only">
                     {open ? "إغلاق" : "القائمة"}
                   </span>
-                ) : open ? (
-                  "Close"
                 ) : (
-                  "Menu"
+                  <span className="max-[359px]:sr-only">{open ? "Close" : "Menu"}</span>
                 )}
                 <span className="relative block h-3 w-6" aria-hidden>
-                  <span className={`absolute left-0 h-px w-full bg-ink transition-transform duration-500 ${open ? "top-1.5 rotate-45" : "top-0.5"}`} />
-                  <span className={`absolute left-0 h-px w-full bg-ink transition-transform duration-500 ${open ? "top-1.5 -rotate-45" : "top-2.5"}`} />
+                  <span className={`absolute inset-s-0 h-px w-full bg-ink transition-transform duration-500 ${open ? "top-1.5 rotate-45" : "top-0.5"}`} />
+                  <span className={`absolute inset-s-0 h-px w-full bg-ink transition-transform duration-500 ${open ? "top-1.5 -rotate-45" : "top-2.5"}`} />
                 </span>
               </button>
             </li>
