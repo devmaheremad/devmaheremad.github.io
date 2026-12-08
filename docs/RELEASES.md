@@ -1,0 +1,48 @@
+# Releases and version tags
+
+Status: **Proposed** (audit row HAND-13, 2026-12-08). No tag has been created yet.
+
+## Version numbers
+
+The site has no public API, so the version describes what a visitor or a link sees. It uses `MAJOR.MINOR.PATCH`:
+
+| Part | Raise it when | Example |
+|---|---|---|
+| MAJOR | URLs change or pages are removed (old links break), or the site is redesigned | moving case studies to new paths |
+| MINOR | a new page, section or feature is added | a new case study, the privacy page |
+| PATCH | fixes, copy edits, image swaps, dependency updates | a contrast fix |
+
+`package.json` `version` matches the latest tag.
+
+## The first tag: v1.0.0
+
+`main` today (`87705b1`) is recorded as 0.1.0 in `CHANGELOG.md`. There is no tag for it, and none is needed.
+
+Tag `v1.0.0` once all of these are true:
+1. The owner has reviewed branch `audit-fixes-2026-12` and merged it into `main`.
+2. GitHub Pages has deployed that merge, and the live site passes a quick check:
+   - home, a case study, an Arabic page and a 404 load with no console errors.
+3. The release commit is on `main`. It contains:
+   - `package.json` `version` set to `1.0.0`;
+   - the `[Unreleased]` heading in `CHANGELOG.md` renamed to `[1.0.0] - <date>`, with a new empty `[Unreleased]` above
+     it.
+
+Commands, for the owner to run then (not run yet):
+```
+git switch main
+git pull
+git tag -a v1.0.0 -m "v1.0.0: first tagged release after the 2026-12 delivery audit"
+git push origin v1.0.0
+```
+Optional: a GitHub Release from the tag, with the changelog section as its notes.
+
+## Every later release
+
+1. Add each change to `[Unreleased]` in `CHANGELOG.md` in the same commit as the change.
+2. When `main` is deployed and checked, move `[Unreleased]` to a new version heading.
+3. Bump `package.json` `version` and commit.
+4. Make an annotated tag `vX.Y.Z` on that commit and push the tag.
+
+Rules:
+- Tags are annotated, made only on `main`, and never moved or deleted after they are pushed.
+- A wrong release gets a new PATCH version.
