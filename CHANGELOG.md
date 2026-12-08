@@ -22,6 +22,7 @@ Branch `audit-fixes-2026-12`: fixes from the 2026-12-08 delivery audit. The look
 ### Changed
 - `srcset`, `sizes`, `width` and `height` on the home page images, with half-size WebP copies. (PERF-04)
 - One definition per font. The 404 and error screens load the Arabic fonts only when needed. (TEST-02)
+- The code of the 404 and error screens loads only where those screens render, not with every page. (NAV-03, NAV-04)
 - The audio context is created on the visitor's first click or tap. Sound stays off on load and starts on that gesture.
   The old automatic start in browsers that allowed autoplay is removed. (TEST-02)
 - `og:locale` `en_US` (alternate `ar_AR`) on the English home page. (SEO-10)
