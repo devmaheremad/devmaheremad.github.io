@@ -1,0 +1,53 @@
+# Changelog
+
+All notable changes to devmaheremad.com. The format follows Keep a Changelog
+(https://keepachangelog.com/en/1.1.0/), and versions follow the plan in `docs/RELEASES.md`.
+Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-delivery-audit.xlsx` (kept locally).
+
+## [Unreleased]
+
+Branch `audit-fixes-2026-12`: fixes from the 2026-12-08 delivery audit. The look and the motion are unchanged.
+
+### Added
+- Bilingual 404 page in the site's style, with one `<title>` and a link home in the visitor's language. (NAV-03, TXT-17)
+- Error and global-error screens in the site's style, English and Arabic. (NAV-04)
+- Skip link and a focusable `main`. The header comes back when it holds keyboard focus. (A11Y-02, A11Y-03)
+- Web app manifest. (RESP-16)
+- Short privacy page in English and Arabic, linked from the footer. (TXT-14, HAND-17)
+- `docs/cloudflare-setup.md`: proxy, Full (strict), security headers with a tested CSP, cache rules, Web Analytics.
+  (SECF-08, SECF-09, OPS-11, PERF-12, SEO-19; not applied yet)
+- `LICENSE` and `docs/LICENSES.md`. (HAND-12)
+- This changelog and the release plan in `docs/RELEASES.md`. (TEST-15, HAND-13)
+
+### Changed
+- `srcset`, `sizes`, `width` and `height` on the home page images, with half-size WebP copies. (PERF-04)
+- One definition per font. The 404 and error screens load the Arabic fonts only when needed. (TEST-02)
+- The audio context is created on the visitor's first click or tap. Sound stays off on load and starts on that gesture.
+  The old automatic start in browsers that allowed autoplay is removed. (TEST-02)
+- `og:locale` `en_US` (alternate `ar_AR`) on the English home page. (SEO-10)
+
+### Fixed
+- Language switch on the 404 page pointed to a missing page. (NAV-02)
+- Menu keeps focus while open and returns it to the menu button on close. (A11Y-11)
+- Logo accessible name contains its visible text; header labels are in Arabic on Arabic pages. (A11Y-01, A11Y-13,
+  TXT-16)
+- Heading levels no longer skip on case study and stories pages. (A11Y-06, SEO-11)
+- Text contrast in the Sailors section and in the light theme. (A11Y-04, RESP-12)
+- Hero name fits small and landscape phone screens; no sideways scroll at 320-360 px. (RESP-01, RESP-06)
+- Logical (start/end) position and margin classes, so Arabic pages mirror correctly. (RESP-05)
+- Console warnings: unused font preloads and a GSAP "target not found" on Arabic pages. (TEST-02)
+- With JavaScript off, the loading screen no longer covers the page. (TEST-14)
+
+## [0.1.0] - 2026-12-03
+
+The site as built from 2026-11-03 to 2026-12-03 (`main` at `87705b1`), before any version tag:
+- English and Arabic pages:
+  - home: WebGL hero, work, experience and contact;
+  - chapters, case studies, strengths, decisions and stories.
+- Light and dark themes, a preloader, smooth scrolling and GSAP motion.
+- Sound design synthesized in code.
+- Open Graph images, canonical URLs, structured data, sitemap and robots.
+- Custom domain devmaheremad.com on GitHub Pages.
+
+[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/87705b1...audit-fixes-2026-12
+[0.1.0]: https://github.com/devmaheremad/devmaheremad.github.io/tree/87705b1
