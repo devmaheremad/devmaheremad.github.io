@@ -128,9 +128,16 @@ export default function Hero({ lang = "en", intro }: { lang?: Lang; intro: strin
           <HeroScene power={power} active={active} theme={theme} />
         ) : (
           <div className="absolute inset-0 grid place-items-center overflow-hidden" aria-hidden>
+            {/* Syne 800 sets "MAHER" 6.4 font-sizes wide, so on the English page the word is sized to the width minus the
+                page padding and never runs off the screen; FRONTEND keeps 0.42 of it, as in the 3D scene. The Arabic page
+                sets it in Alexandria (3.9 font-sizes wide), where 19vw already fits. */}
             <div className="text-center font-display font-extrabold leading-[0.82] tracking-tight">
-              <span className="block text-[clamp(3.4rem,19vw,22rem)] text-ink">MAHER</span>
-              <span className="block text-[clamp(1.5rem,8vw,9rem)] text-cyan">FRONTEND</span>
+              <span className={`block text-ink ${lang === "ar" ? "text-[clamp(3.4rem,19vw,22rem)]" : "text-[clamp(2.4rem,calc((100vw_-_2.5rem)/6.4),22rem)]"}`}>
+                MAHER
+              </span>
+              <span className={`block text-cyan ${lang === "ar" ? "text-[clamp(1.5rem,8vw,9rem)]" : "text-[clamp(1rem,calc((100vw_-_2.5rem)/15.2),9rem)]"}`}>
+                FRONTEND
+              </span>
             </div>
             <div className="hero-orb absolute h-[min(46vmin,520px)] w-[min(46vmin,520px)]" />
           </div>
