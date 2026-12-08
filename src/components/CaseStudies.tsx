@@ -82,7 +82,7 @@ export default function CaseStudies({ items, lang = "en" }: { items: CaseStudy[]
       <ol>
         {items.map((c, i) => (
           <li key={c.slug} id={`case-${c.slug}`} className="cs-item relative grid gap-8 py-12 md:grid-cols-12">
-            <span className="cs-line absolute left-0 right-0 top-0 h-px origin-left bg-line rtl:origin-right" />
+            <span className="cs-line absolute inset-x-0 top-0 h-px origin-left bg-line rtl:origin-right" />
             <div className="md:col-span-5">
               <p className="cs-in eyebrow">
                 {t.case} {String(i + 1).padStart(2, "0")}

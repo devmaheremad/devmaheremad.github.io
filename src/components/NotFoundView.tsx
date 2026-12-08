@@ -34,7 +34,7 @@ export default function NotFoundView() {
       <main id="main" tabIndex={-1} className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-10 pt-28 sm:px-10">
         <span
           aria-hidden
-          className="text-outline pointer-events-none absolute -end-[2vw] top-[12vh] select-none font-display text-[clamp(10rem,34vw,34rem)] font-extrabold leading-none tracking-tighter"
+          className="text-outline pointer-events-none absolute inset-e-[-2vw] top-[12vh] select-none font-display text-[clamp(10rem,34vw,34rem)] font-extrabold leading-none tracking-tighter"
         >
           404
         </span>

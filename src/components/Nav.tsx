@@ -168,7 +168,7 @@ export default function Nav() {
           e.preventDefault();
           main.focus();
         }}
-        className="sr-only rounded-full bg-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.18em] text-bg focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[80] focus:px-5 focus:py-3"
+        className="sr-only rounded-full bg-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.18em] text-bg focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-[80] focus:px-5 focus:py-3"
       >
         {isAr ? "تخطَّ إلى المحتوى" : "Skip to content"}
       </a>
@@ -184,7 +184,7 @@ export default function Nav() {
             MA<span className="text-cyan">.</span>
           </Link>
           <div className="hidden items-center gap-2 whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ink/70 lg:flex">
-            <span className="relative mr-1 inline-flex h-2 w-2">
+            <span className="relative me-1 inline-flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
@@ -216,8 +216,8 @@ export default function Nav() {
                 >
                   <span>{l.label}</span>
                   <span
-                    className={`absolute -bottom-1 left-0 h-px w-full bg-ink transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100 ${
-                      pathname === l.href ? "scale-x-100" : "origin-right scale-x-0"
+                    className={`absolute -bottom-1 inset-s-0 h-px w-full bg-ink transition-transform duration-500 group-hover:origin-left rtl:group-hover:origin-right group-hover:scale-x-100 ${
+                      pathname === l.href ? "scale-x-100" : "origin-right rtl:origin-left scale-x-0"
                     }`}
                   />
                 </Link>
@@ -274,7 +274,7 @@ export default function Nav() {
         className={`invisible fixed inset-0 z-[54] overflow-y-auto bg-bg-2 ${isAr ? "ar-page ar-sub" : ""}`}
         data-lenis-prevent
       >
-        <div className="pointer-events-none absolute -right-[20vw] -top-[20vh] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgb(var(--glow-cyan)/.18),rgb(var(--glow-violet)/.1)_45%,transparent_70%)] blur-2xl" />
+        <div className="pointer-events-none absolute inset-e-[-20vw] -top-[20vh] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgb(var(--glow-cyan)/.18),rgb(var(--glow-violet)/.1)_45%,transparent_70%)] blur-2xl" />
         <div className="relative grid min-h-full gap-12 px-5 pb-10 pt-28 sm:px-10 lg:grid-cols-12">
           <ol className="lg:col-span-8">
             {menu.map((l, i) => (

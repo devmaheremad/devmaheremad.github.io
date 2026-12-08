@@ -47,7 +47,7 @@ export default function Experience({ items, lang = "en" }: { items: Job[]; lang?
       <ol>
         {items.map((x) => (
           <li key={x.company} className="xp-item relative grid gap-6 py-10 md:grid-cols-12">
-            <span className="xp-line absolute left-0 right-0 top-0 h-px origin-left bg-line rtl:origin-right" />
+            <span className="xp-line absolute inset-x-0 top-0 h-px origin-left bg-line rtl:origin-right" />
             <div className="md:col-span-4">
               <p className="xp-in eyebrow">{x.period}</p>
               <h3 lang="en" className="xp-in mt-3 font-display text-3xl font-bold sm:text-4xl">
