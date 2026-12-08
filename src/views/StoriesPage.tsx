@@ -66,7 +66,7 @@ export default function StoriesPage({ lang }: { lang: Lang }) {
               id: s.id,
               company: s.company,
               themes: s.themes,
-              card: <StoryCard story={s} n={i + 1} lang={lang} />,
+              card: <StoryCard story={s} n={i + 1} lang={lang} heading="h2" />,
             }))}
           />
         </section>
