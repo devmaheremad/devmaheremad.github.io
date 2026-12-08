@@ -28,6 +28,11 @@ the owner's OK: the 3D name on portrait screens and the Arabic font in mono labe
 - The audio context is created on the visitor's first click or tap. Sound stays off on load and starts on that gesture.
   The old automatic start in browsers that allowed autoplay is removed. (TEST-02)
 - `og:locale` `en_US` (alternate `ar_AR`) on the English home page. (SEO-10)
+- pnpm 12 replaces npm, with a 3-day minimum release age, a no-downgrade trust policy and a cross-spawn override.
+  (SECB-18, SECB-19)
+- ESLint 10. (TEST-12)
+- CI lints, typechecks and builds every pull request, and the deploy runs the same checks first. (OPS-14)
+- README: pnpm commands and the checks. (TEST-16)
 
 ### Fixed
 - Language switch on the 404 page pointed to a missing page. (NAV-02)

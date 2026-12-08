@@ -39,13 +39,23 @@ smooth scrolling and scroll-driven animation, kept fast: Lighthouse 90+ performa
 - **Static export** (`output: "export"`), deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Run locally
+Needs Node.js 26 and pnpm 12 (the exact version is pinned in `package.json`, `packageManager`).
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
+
+## Checks and build
+- `pnpm lint`: ESLint, no warnings allowed.
+- `pnpm typecheck`: route types (`next typegen`), then `tsc --noEmit`.
+- `pnpm build`: the static export in `out/`.
+
+`.github/workflows/ci.yml` runs all three on every pull request, and `deploy.yml` runs them again before each deploy.
+The supply-chain settings (minimum release age, trust policy, overrides) are in `pnpm-workspace.yaml`.
 
 ## Scripts
 - `python scripts/capture.py [name ...]` refreshes the project screenshots in `public/work/` with headless Edge.
+- `python scripts/make-half-images.py` makes the half-width copies of those screenshots for `srcset` (needs Pillow).
 - `scripts/brand/` holds the HTML sources of the link previews (`og-en.html`, `og-ar.html`) and the "M." icon
   (`icon.html`, `icon-square.html` for Apple). Render them with headless Edge at 1200×630 or 512×512; the icon becomes
   `src/app/favicon.ico` (16, 32, 48), `src/app/icon.png` (192) and `src/app/apple-icon.png` (180, from the square one).
