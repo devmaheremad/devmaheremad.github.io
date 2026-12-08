@@ -35,6 +35,8 @@ export const metadata: Metadata = {
     username: HANDLE,
     url: "/",
     siteName: profile.name,
+    locale: "en_US",
+    alternateLocale: ["ar_AR"],
   },
   twitter: { card: "summary_large_image", creator: `@${HANDLE}` },
 };
