@@ -46,3 +46,13 @@ Optional: a GitHub Release from the tag, with the changelog section as its notes
 Rules:
 - Tags are annotated, made only on `main`, and never moved or deleted after they are pushed.
 - A wrong release gets a new PATCH version.
+
+## Rollback (audit row OPS-14)
+
+Every push to `main` deploys, so a rollback is a new commit on `main`:
+1. `git revert <bad commit>` (for a merged pull request: `git revert -m 1 <merge commit>`), then push to `main`.
+2. `deploy.yml` lints, typechecks, builds and publishes the reverted state, usually within 2 minutes.
+3. Check the live site, then fix forward on a branch.
+
+Never force-push `main` to roll back: the history and the tags stay as they are. If a deploy fails its checks, nothing
+is published and the live site stays on the last good version.

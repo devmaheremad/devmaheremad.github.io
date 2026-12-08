@@ -40,6 +40,7 @@ smooth scrolling and scroll-driven animation, kept fast: Lighthouse 90+ performa
 
 ## Run locally
 Needs Node.js 26 and pnpm 12 (the exact version is pinned in `package.json`, `packageManager`).
+No environment variables or secrets are needed: the site is a static export.
 ```bash
 pnpm install
 pnpm dev
@@ -52,6 +53,7 @@ pnpm dev
 
 `.github/workflows/ci.yml` runs all three on every pull request, and `deploy.yml` runs them again before each deploy.
 The supply-chain settings (minimum release age, trust policy, overrides) are in `pnpm-workspace.yaml`.
+Releases, tags and rollback: `docs/RELEASES.md`.
 
 ## Scripts
 - `python scripts/capture.py [name ...]` refreshes the project screenshots in `public/work/` with headless Edge.
