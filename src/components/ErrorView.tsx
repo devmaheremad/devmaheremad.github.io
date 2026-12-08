@@ -1,6 +1,9 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { isArPath, localePath, UI, type Lang } from "@/lib/i18n";
+
+const ArabicFonts = dynamic(() => import("@/components/ArabicFonts"), { ssr: false });
 
 const T = {
   en: {
@@ -26,6 +29,7 @@ export default function ErrorView({ lang, retry }: { lang: Lang; retry: () => vo
   const ar = lang === "ar";
   return (
     <main id="main" tabIndex={-1} lang={lang} dir={ar ? "rtl" : "ltr"} className={`relative flex min-h-[100svh] flex-col justify-end px-5 pb-16 pt-28 sm:px-10 ${ar ? "ar-page ar-sub" : ""}`}>
+      {ar && <ArabicFonts />}
       <p className="eyebrow">{t.eyebrow}</p>
       <h1 className="mt-8 max-w-[16ch] font-display text-[clamp(3rem,9.5vw,10rem)] font-extrabold leading-[0.88] tracking-tighter">
         {t.h1[0]}

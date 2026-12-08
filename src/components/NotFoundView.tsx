@@ -1,9 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Contact from "@/components/Contact";
 import { localePath, UI, type Lang } from "@/lib/i18n";
 import { useAddressLang } from "@/lib/page-path";
+
+const ArabicFonts = dynamic(() => import("@/components/ArabicFonts"), { ssr: false });
 
 const T = {
   en: {
@@ -31,6 +34,7 @@ export default function NotFoundView() {
     // key: a missing /ar/ address turns Arabic right after hydration; a fresh subtree keeps React and the footer's
     // split-text animation from editing the same nodes.
     <div key={lang} lang={lang} dir={ar ? "rtl" : "ltr"} className={ar ? "ar-page ar-sub" : undefined}>
+      {ar && <ArabicFonts />}
       <main id="main" tabIndex={-1} className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-10 pt-28 sm:px-10">
         <span
           aria-hidden

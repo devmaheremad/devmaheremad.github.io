@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, JetBrains_Mono, Syne } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -12,10 +11,7 @@ import SoundFx from "@/components/SoundFx";
 import { profile } from "@/content/site";
 import { NAME_VARIANTS } from "@/lib/seo";
 import { THEME_BG, THEME_SCRIPT } from "@/lib/theme-script";
-
-const display = Syne({ variable: "--font-display", subsets: ["latin"], weight: ["600", "700", "800"] });
-const body = Inter_Tight({ variable: "--font-body", subsets: ["latin"] });
-const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
+import { body, display, mono } from "@/lib/fonts";
 
 const SITE = "https://devmaheremad.com";
 const HANDLE = "devmaheremad";
