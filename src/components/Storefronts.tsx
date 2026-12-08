@@ -5,6 +5,7 @@ import { gsap, ScrollTrigger } from "@/lib/motion";
 import { sfx } from "@/lib/sound";
 import { storefronts } from "@/content/site";
 import type { Lang } from "@/lib/i18n";
+import { CAPTURE, halfSrcSet } from "@/lib/img";
 
 const T = {
   en: {
@@ -102,6 +103,10 @@ export default function Storefronts({ lang = "en" }: { lang?: Lang }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={s.image}
+                srcSet={halfSrcSet(s.image, CAPTURE.width)}
+                sizes="(min-width: 1024px) 40vw, (min-width: 768px) 46vw, calc(100vw - 2.5rem)"
+                width={CAPTURE.width}
+                height={CAPTURE.height}
                 alt={t.alt(s.name)}
                 loading="lazy"
                 className="sf-img h-full w-full object-cover object-top transition-[filter] duration-700 group-hover:brightness-110"

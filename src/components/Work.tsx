@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/motion";
 import type { Project } from "@/content/site";
 import { count, type Lang } from "@/lib/i18n";
+import { CAPTURE, halfSrcSet } from "@/lib/img";
 
 const T = {
   en: {
@@ -26,11 +27,16 @@ const T = {
   },
 };
 
-function Visual({ p, alt, className = "", eager = false }: { p: Project; alt: string; className?: string; eager?: boolean }) {
+// `sizes`: the inline image on phones sits inside the row's indent; the desktop preview card is min(34vw, 520px).
+function Visual({ p, alt, sizes, className = "", eager = false }: { p: Project; alt: string; sizes: string; className?: string; eager?: boolean }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={p.image}
+      srcSet={halfSrcSet(p.image, CAPTURE.width)}
+      sizes={sizes}
+      width={CAPTURE.width}
+      height={CAPTURE.height}
       alt={eager ? "" : alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
@@ -147,7 +153,7 @@ export default function Work({ groups, lang = "en" }: { groups: { title: string;
                       </div>
                       <div className="mt-4 grid gap-4 ps-12 sm:ps-16 md:hidden">
                         <div className="aspect-[16/10] overflow-hidden rounded-xl border border-line">
-                          <Visual p={p} alt={t.alt(p.title)} />
+                          <Visual p={p} alt={t.alt(p.title)} sizes="calc(100vw - 5.5rem)" />
                         </div>
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2 ps-12 sm:ps-16">
@@ -178,7 +184,7 @@ export default function Work({ groups, lang = "en" }: { groups: { title: string;
             className="absolute inset-0 transition-[clip-path] duration-700 ease-[cubic-bezier(.22,1,.36,1)]"
             style={{ clipPath: current === i ? "inset(0 0 0 0)" : "inset(100% 0 0 0)" }}
           >
-            {nearWork && <Visual p={p} alt="" eager />}
+            {nearWork && <Visual p={p} alt="" sizes="min(34vw, 520px)" eager />}
           </div>
         ))}
       </div>

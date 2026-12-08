@@ -5,6 +5,7 @@ import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { sfx } from "@/lib/sound";
 import { sailors, type SailorsProject } from "@/content/sailors";
 import type { Lang } from "@/lib/i18n";
+import { halfSrcSet, SAILORS_FRAME_SIZES } from "@/lib/img";
 
 type T = (typeof sailors)["en"];
 
@@ -156,7 +157,7 @@ function Scene({ p, i, n, t }: { p: SailorsProject; i: number; n: number; t: T }
             // Shown only with reduced motion (globals.css), where the old page does not lift away inside the frame.
             <figure className="sl-before-still mt-6 hidden max-w-[260px]">
               {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the captures are sized WebP */}
-              <img src={p.before.image} alt="" width={1080} height={675} loading="lazy" decoding="async" className="w-full rounded-lg border border-line" />
+              <img src={p.before.image} srcSet={halfSrcSet(p.before.image, 1080)} sizes="260px" alt="" width={1080} height={675} loading="lazy" decoding="async" className="w-full rounded-lg border border-line" />
               <figcaption className="mt-2 text-xs text-muted">{p.before.caption}</figcaption>
             </figure>
           )}
@@ -226,6 +227,8 @@ function Browser({ p, t }: { p: SailorsProject; t: T }) {
         {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the captures are sized WebP */}
         <img
           src={p.image}
+          srcSet={halfSrcSet(p.image, p.size[0])}
+          sizes={SAILORS_FRAME_SIZES}
           alt={t.shot(p.title)}
           width={p.size[0]}
           height={p.size[1]}
@@ -240,6 +243,8 @@ function Browser({ p, t }: { p: SailorsProject; t: T }) {
               {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the captures are sized WebP */}
               <img
                 src={p.before.image}
+                srcSet={halfSrcSet(p.before.image, 1080)}
+                sizes={SAILORS_FRAME_SIZES}
                 alt={p.before.caption}
                 width={1080}
                 height={675}
