@@ -54,6 +54,7 @@ function useClock(tz: string) {
 export default function Nav() {
   const bar = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -100,7 +101,33 @@ export default function Nav() {
     } else {
       lenis?.start();
       tl.current.timeScale(1.6).reverse();
+      // Closed with Escape or from inside the panel: focus goes back to the menu button, not to the hidden panel.
+      if (panel.current?.contains(document.activeElement)) toggle.current?.focus({ preventScroll: true });
     }
+  }, [open]);
+
+  // While the menu is open, Tab and Shift+Tab cycle through the menu button and the panel's links only.
+  useEffect(() => {
+    if (!open) return;
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !panel.current || !toggle.current) return;
+      const items = [toggle.current, ...panel.current.querySelectorAll<HTMLElement>("a[href], button")];
+      const first = items[0];
+      const last = items[items.length - 1];
+      const at = document.activeElement as HTMLElement | null;
+      if (!at || !items.includes(at)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && at === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && at === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", trap);
+    return () => document.removeEventListener("keydown", trap);
   }, [open]);
 
   useEffect(() => {
@@ -205,6 +232,7 @@ export default function Nav() {
             </li>
             <li>
               <button
+                ref={toggle}
                 onClick={() => {
                   sfx(open ? "menu-close" : "menu-open");
                   setOpen((o) => !o);
