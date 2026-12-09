@@ -588,6 +588,11 @@ html.theme-fade * {
   transition-delay: 0s;
 }
 
+/* Moved below the hero's subtitle on phones (SoundHint.tsx): the arrow would point at nothing there. */
+.snd-hint[data-dropped] .snd-hint-arrow {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .snd-hint {
     transform: none;

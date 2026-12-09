@@ -26,8 +26,8 @@ const isTouch = () => window.matchMedia("(hover: none) and (pointer: coarse)").m
 // A note under the Sound switch for visitors whose browser held the sound back (most browsers allow no sound before
 // the first click, tap or key press): click anywhere to hear it, or mute it here. It drops in once the intro is done
 // and leaves as soon as the sound plays or is muted; once the sound has played on this visit it stays away (a hidden
-// tab pauses the audio, which would otherwise read as waiting again). It sits under the switch on every screen,
-// nudged sideways to stay inside the viewport, with its arrow still on the switch.
+// tab pauses the audio, which would otherwise read as waiting again). It sits under the switch, nudged sideways to
+// stay inside the viewport, with its arrow still on the switch; on phones it drops below the hero's subtitle.
 export default function SoundHint({ lang, state, anchor }: { lang: Lang; state: SoundState; anchor: RefObject<HTMLElement | null> }) {
   const box = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -60,6 +60,18 @@ export default function SoundHint({ lang, state, anchor }: { lang: Lang; state: 
       const left = Math.min(Math.max(12, center - b.offsetWidth / 2), vw - 12 - b.offsetWidth);
       b.style.left = `${Math.round(left - a.left)}px`;
       b.style.setProperty("--arrow-x", `${Math.round(center - left)}px`);
+      // On phones the note, under the switch, would cover the hero's subtitle (owner, 2026-12-09): it moves down to
+      // just below it, without its arrow, which would point at nothing there. The text to keep clear carries
+      // data-hint-clear; where nothing is in the way the note stays under the switch.
+      const top = a.bottom + 0.9 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      let drop = 0;
+      document.querySelectorAll("[data-hint-clear]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const across = r.left < left + b.offsetWidth && r.right > left;
+        if (r.height && across && r.top < top + b.offsetHeight && r.bottom > top) drop = Math.max(drop, r.bottom + 12 - top);
+      });
+      b.style.setProperty("--hint-drop", `${Math.round(drop)}px`);
+      b.toggleAttribute("data-dropped", drop > 0);
     };
     place();
     window.addEventListener("resize", place);
@@ -73,11 +85,11 @@ export default function SoundHint({ lang, state, anchor }: { lang: Lang; state: 
       aria-hidden={!show}
       inert={!show}
       lang={lang}
-      className={`snd-hint ${show ? "is-shown" : ""} absolute left-0 top-[calc(100%+0.9rem)] z-10 w-max max-w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-line bg-bg-2 p-3.5 pe-4 text-start normal-case tracking-normal text-ink shadow-[0_24px_60px_-24px_rgb(0_0_0/0.55)]`}
+      className={`snd-hint ${show ? "is-shown" : ""} absolute left-0 top-[calc(100%+0.9rem+var(--hint-drop,0px))] z-10 w-max max-w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-line bg-bg-2 p-3.5 pe-4 text-start normal-case tracking-normal text-ink shadow-[0_24px_60px_-24px_rgb(0_0_0/0.55)]`}
     >
       <span
         aria-hidden
-        className="absolute -top-[6.5px] left-[var(--arrow-x,50%)] h-3 w-3 -translate-x-1/2 rotate-45 rounded-tl-[3px] border-l border-t border-line bg-bg-2"
+        className="snd-hint-arrow absolute -top-[6.5px] left-[var(--arrow-x,50%)] h-3 w-3 -translate-x-1/2 rotate-45 rounded-tl-[3px] border-l border-t border-line bg-bg-2"
       />
       <div className="flex items-start gap-3">
         <span aria-hidden className="relative mt-[0.42rem] inline-flex h-2 w-2 shrink-0">

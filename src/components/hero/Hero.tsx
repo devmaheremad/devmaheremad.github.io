@@ -146,7 +146,7 @@ export default function Hero({ lang = "en", intro }: { lang?: Lang; intro: strin
 
       <div className="pointer-events-none absolute inset-0 flex flex-col justify-between px-5 pb-8 pt-28 sm:px-10 sm:pb-10">
         <div className="flex items-start justify-between gap-6">
-          <p className="hero-line max-w-[22ch] font-display text-[clamp(1.4rem,2.6vw,2.3rem)] font-bold leading-[1.05]">
+          <p data-hint-clear className="hero-line max-w-[22ch] font-display text-[clamp(1.4rem,2.6vw,2.3rem)] font-bold leading-[1.05]">
             {t.role}
             {lang === "ar" && (
               // The Arabic title always sits next to the English one (owner, 2026-11-19).
