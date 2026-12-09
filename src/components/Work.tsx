@@ -27,10 +27,15 @@ const T = {
   },
 };
 
-// A one-word name with a "$" (Trader$Location) is wider than a phone row at the smallest title size: it may break
-// after the "$" instead of running off the row. Other titles have no "$" and render as before.
+// Some names hold a word wider than a phone row at the smallest title size (measured at 320-360 px), which ran off
+// the row: Trader$Location may break after the "$", and the long words below may break with a hyphen. Both are used
+// only when the word does not fit; on wider screens and for every other title nothing changes.
+const HYPHENATE: Record<string, string> = { Technology: "Tech­nology", Ecommerce: "Ecom­merce" };
 const breakable = (title: string) =>
-  title.split(/(?<=\$)(?=.)/).flatMap((part, k) => (k ? [<wbr key={k} />, part] : [part]));
+  Object.entries(HYPHENATE)
+    .reduce((s, [word, marked]) => s.replaceAll(word, marked), title)
+    .split(/(?<=\$)(?=.)/)
+    .flatMap((part, k) => (k ? [<wbr key={k} />, part] : [part]));
 
 // `sizes`: the inline image on phones sits inside the row's indent; the desktop preview card is min(34vw, 520px).
 function Visual({ p, alt, sizes, className = "", eager = false }: { p: Project; alt: string; sizes: string; className?: string; eager?: boolean }) {
