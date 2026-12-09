@@ -17,7 +17,7 @@ export const OG_AR = {
   url: "/og/ar.png",
   width: 1200,
   height: 630,
-  alt: "ماهر المشهراوي (Maher Almashharawi)، مهندس برمجيات أول · Senior Frontend Engineer. React وNext.js وTypeScript. devmaheremad.com",
+  alt: "ماهر المشهراوي (Maher Almashharawi)، خبير هندسة البرمجيات · Senior Frontend Engineer. React وNext.js وTypeScript. devmaheremad.com",
 };
 
 // The English site description: the root layout's meta description and the web manifest.

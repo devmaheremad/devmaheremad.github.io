@@ -74,7 +74,7 @@ const structuredData = {
           "React Developer",
           "Next.js Developer",
           "TypeScript Developer",
-          "مهندس برمجيات أول",
+          "خبير هندسة البرمجيات",
           "مطوّر واجهات أمامية",
           "مطوّر Frontend",
           "مطوّر React",

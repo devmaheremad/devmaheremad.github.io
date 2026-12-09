@@ -20,7 +20,7 @@ const T = {
     cursor: "Hold",
   },
   ar: {
-    role: "مهندس برمجيات أول",
+    role: "خبير هندسة البرمجيات",
     place: ["فلسطين", "عن بُعد · منفتح على الانتقال"],
     hold: ["اضغط مطوّلًا", "للانتقال إلى الأعمال"],
     cursor: "اضغط",
@@ -196,7 +196,7 @@ export default function Hero({ lang = "en", intro }: { lang?: Lang; intro: strin
       </div>
       {lang === "ar" ? (
         <h1 className="sr-only">
-          ماهر المشهراوي (<span lang="en">{profile.name}</span>)، مهندس برمجيات أول · <span lang="en">{profile.role}</span>
+          ماهر المشهراوي (<span lang="en">{profile.name}</span>)، خبير هندسة البرمجيات · <span lang="en">{profile.role}</span>
         </h1>
       ) : (
         <h1 className="sr-only">

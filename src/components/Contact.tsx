@@ -23,8 +23,8 @@ const T = {
   ar: {
     label: "تواصل",
     h2: ["لنجعله", "سريعًا."],
-    // The Arabic title always sits next to the English one (owner, 2026-11-19).
-    line: `مهندس برمجيات أول · ${profile.role} · ${profile.stackLine}. متاح الآن · عن بُعد أو هجين أو من المكتب · منفتح على الانتقال.`,
+    // The Arabic title always sits next to the English one (owner, 2026-11-19; title 2026-12-09).
+    line: `خبير هندسة البرمجيات · ${profile.role} · ${profile.stackLine}. متاح الآن · عن بُعد أو هجين أو من المكتب · منفتح على الانتقال.`,
     cv: "السيرة الذاتية ↗",
     name: "ماهر المشهراوي",
     otherName: profile.name,

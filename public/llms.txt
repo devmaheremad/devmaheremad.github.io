@@ -1,6 +1,6 @@
 # Maher Almashharawi (ماهر المشهراوي)
 
-> Senior Frontend Engineer (مهندس برمجيات أول متخصص في الواجهات الأمامية) with 5+ years building fast, accessible React, Next.js and TypeScript frontends for SaaS, e-commerce and booking products. Online handle: devmaheremad. Based in Palestine. Available now: remote, hybrid or on-site, open to relocation.
+> Senior Frontend Engineer (خبير هندسة البرمجيات، متخصص في الواجهات الأمامية) with 5+ years building fast, accessible React, Next.js and TypeScript frontends for SaaS, e-commerce and booking products. Online handle: devmaheremad. Based in Palestine. Available now: remote, hybrid or on-site, open to relocation.
 
 ## Highlights
 - Built the live websites of The Sailors (https://www.thesailors.ai/, https://thesailors.art/) and CoffeeTalk's launch site (https://coffeetalks.co/): Saudi character, motion, Arabic and English, sound, and enquiry emails designed in each site's own style.

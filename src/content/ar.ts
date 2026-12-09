@@ -6,12 +6,12 @@ import type { Project } from "./site";
 
 export const ar = {
   name: "ماهر المشهراوي",
-  // The Arabic title (owner, 2026-11-19): "مهندس برمجيات أول", always next to the English "Senior Frontend Engineer"
-  // or followed by "متخصص في الواجهات الأمامية". Never "مهندس واجهات أمامية أول".
-  role: "مهندس برمجيات أول",
-  title: "ماهر المشهراوي | مهندس برمجيات أول · Senior Frontend Engineer",
+  // The Arabic title (owner, 2026-12-09): "خبير هندسة البرمجيات" (broad: frontend, backend, automation), always next
+  // to the English "Senior Frontend Engineer". Never "أول" and never "مهندس واجهات أمامية أول".
+  role: "خبير هندسة البرمجيات",
+  title: "ماهر المشهراوي | خبير هندسة البرمجيات · Senior Frontend Engineer",
   description:
-    "ماهر المشهراوي، مهندس برمجيات أول متخصص في الواجهات الأمامية: React وNext.js وTypeScript. خبرة +5 سنوات في منصات SaaS والتجارة الإلكترونية وأنظمة الحجز. متاح للعمل.",
+    "ماهر المشهراوي، خبير هندسة البرمجيات، متخصص في الواجهات الأمامية: React وNext.js وTypeScript. خبرة +5 سنوات في منصات SaaS والتجارة الإلكترونية وأنظمة الحجز. متاح للعمل.",
   intro:
     "أبني واجهات React وNext.js سريعة وتراعي إمكانية الوصول، لمنتجات SaaS والتجارة الإلكترونية وأنظمة الحجز. خبرة تزيد على 5 سنوات، وأعمل عن بُعد.",
   availability: "متاح الآن · عن بُعد أو هجين أو من المكتب · منفتح على الانتقال",
