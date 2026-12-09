@@ -6,6 +6,10 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 
 ## [Unreleased]
 
+### Added
+- Two client sites in Work, Business websites, in English and Arabic: the Trader$Location landing page and Aboud
+  Al-Sharyan's marketing website, each with a 1440 x 900 capture and its 720 px copy.
+
 ## [1.0.0] - 2026-12-08
 
 The first tagged release. Fixes from the 2026-12-08 delivery audit, merged from branch `audit-fixes-2026-12` (pull

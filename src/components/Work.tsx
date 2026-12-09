@@ -27,6 +27,11 @@ const T = {
   },
 };
 
+// A one-word name with a "$" (Trader$Location) is wider than a phone row at the smallest title size: it may break
+// after the "$" instead of running off the row. Other titles have no "$" and render as before.
+const breakable = (title: string) =>
+  title.split(/(?<=\$)(?=.)/).flatMap((part, k) => (k ? [<wbr key={k} />, part] : [part]));
+
 // `sizes`: the inline image on phones sits inside the row's indent; the desktop preview card is min(34vw, 520px).
 function Visual({ p, alt, sizes, className = "", eager = false }: { p: Project; alt: string; sizes: string; className?: string; eager?: boolean }) {
   return (
@@ -150,7 +155,7 @@ export default function Work({ groups, lang = "en" }: { groups: { title: string;
                               rtl ? "group-hover:-translate-x-4" : "group-hover:translate-x-4"
                             }`}
                           >
-                            <span className="wk-in block">{p.title}</span>
+                            <span className="wk-in block">{breakable(p.title)}</span>
                           </h4>
                         </div>
                         <span className="wk-in hidden text-end text-sm text-muted md:block md:w-56">{p.kind}</span>
