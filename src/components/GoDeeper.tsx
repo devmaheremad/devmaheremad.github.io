@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/motion";
+import { gsap, whenNear } from "@/lib/motion";
 import { caseStudiesLong, companies, stories, strengths } from "@/content/stories";
 import { localePath, type Lang } from "@/lib/i18n";
 
@@ -48,21 +48,26 @@ export default function GoDeeper({ lang = "en" }: { lang?: Lang }) {
   const rtl = lang === "ar";
   const root = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".gd-row").forEach((row) =>
-        gsap.from(row.querySelectorAll(".gd-in"), {
-          yPercent: 100,
-          opacity: 0,
-          duration: 1,
-          ease: "expo.out",
-          stagger: 0.05,
-          scrollTrigger: { trigger: row, start: "top 92%", once: true },
-        }),
-      );
-    }, root);
-    return () => ctx.revert();
-  }, []);
+  // Set up when the visitor gets close (lib/motion.ts, whenNear): nothing to do for it while the page loads.
+  useEffect(
+    () =>
+      whenNear(root.current, () => {
+        const ctx = gsap.context(() => {
+          gsap.utils.toArray<HTMLElement>(".gd-row").forEach((row) =>
+            gsap.from(row.querySelectorAll(".gd-in"), {
+              yPercent: 100,
+              opacity: 0,
+              duration: 1,
+              ease: "expo.out",
+              stagger: 0.05,
+              scrollTrigger: { trigger: row, start: "top 92%", once: true },
+            }),
+          );
+        }, root);
+        return () => ctx.revert();
+      }),
+    [],
+  );
 
   return (
     <section ref={root} id="go-deeper" data-sound="go-deeper" className="px-5 py-[16vh] sm:px-10">

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { gsap, scrollToId, SplitText } from "@/lib/motion";
+import { gsap, scrollToId, SplitText, whenNear } from "@/lib/motion";
 import { profile } from "@/content/site";
 import LangLink from "@/components/LangLink";
 import { localePath, type Lang } from "@/lib/i18n";
@@ -40,42 +40,47 @@ export default function Contact({ index = "06", lang = "en", langHref }: { index
   const ar = lang === "ar";
   const root = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (ar) {
-        // Arabic letters join, so the title rises as whole lines instead of letter by letter.
-        gsap.from(".ct-title > span", {
-          yPercent: 60,
-          opacity: 0,
-          duration: 1.3,
-          ease: "expo.out",
-          stagger: 0.1,
-          scrollTrigger: { trigger: ".ct-title", start: "top 80%" },
-        });
-      } else {
-        const split = new SplitText(".ct-title", { type: "chars,lines", mask: "lines", aria: "auto" });
-        // background-clip text doesn't reach split characters, so each gradient character gets its own gradient
-        split.chars.forEach((c) => c.closest(".text-gradient") && c.classList.add("text-gradient-char"));
-        gsap.from(split.chars, {
-          yPercent: 120,
-          rotate: 8,
-          duration: 1.3,
-          ease: "expo.out",
-          stagger: 0.02,
-          scrollTrigger: { trigger: ".ct-title", start: "top 80%" },
-        });
-      }
-      gsap.from(".ct-in", {
-        y: 30,
-        opacity: 0,
-        duration: 1.1,
-        ease: "expo.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: ".ct-title", start: "top 70%" },
-      });
-    }, root);
-    return () => ctx.revert();
-  }, [ar]);
+  // Set up when the visitor gets close (lib/motion.ts, whenNear): nothing to do for it while the page loads.
+  useEffect(
+    () =>
+      whenNear(root.current, () => {
+        const ctx = gsap.context(() => {
+          if (ar) {
+            // Arabic letters join, so the title rises as whole lines instead of letter by letter.
+            gsap.from(".ct-title > span", {
+              yPercent: 60,
+              opacity: 0,
+              duration: 1.3,
+              ease: "expo.out",
+              stagger: 0.1,
+              scrollTrigger: { trigger: ".ct-title", start: "top 80%" },
+            });
+          } else {
+            const split = new SplitText(".ct-title", { type: "chars,lines", mask: "lines", aria: "auto" });
+            // background-clip text doesn't reach split characters, so each gradient character gets its own gradient
+            split.chars.forEach((c) => c.closest(".text-gradient") && c.classList.add("text-gradient-char"));
+            gsap.from(split.chars, {
+              yPercent: 120,
+              rotate: 8,
+              duration: 1.3,
+              ease: "expo.out",
+              stagger: 0.02,
+              scrollTrigger: { trigger: ".ct-title", start: "top 80%" },
+            });
+          }
+          gsap.from(".ct-in", {
+            y: 30,
+            opacity: 0,
+            duration: 1.1,
+            ease: "expo.out",
+            stagger: 0.07,
+            scrollTrigger: { trigger: ".ct-title", start: "top 70%" },
+          });
+        }, root);
+        return () => ctx.revert();
+      }),
+    [ar],
+  );
 
   return (
     <footer ref={root} id="contact" data-sound="contact" className="relative overflow-hidden px-5 pb-10 pt-[18vh] sm:px-10">
