@@ -123,6 +123,16 @@ export const ar = {
 
 // Project kinds and summaries in Arabic, keyed by the project slug in site.ts (titles, stacks, images and links stay).
 export const projectsAr: Record<string, Pick<Project, "kind" | "summary">> = {
+  traderslocation: {
+    kind: "صفحة هبوط لتطبيق تداول",
+    summary:
+      "صفحة هبوط بالعربية والإنجليزية لتطبيق تداول: سعر الذهب مباشرةً، وحركة مع التمرير، ومؤثرات صوتية، وكل زر اشتراك يقود إلى صفحة الاشتراك في التطبيق.",
+  },
+  sharyan: {
+    kind: "موقع تسويقي لمتداول",
+    summary:
+      "موقع تسويقي بالعربية لمتداول محترف: بثّه المباشر اليومي مع افتتاح نيويورك، وطريقته في التداول، والتدريب الشخصي، مع حركة مع التمرير ومؤثرات صوتية وساعة حيّة لسوق نيويورك.",
+  },
   "coffee-talk": { kind: "لوحة تحكم لنشاط تجاري", summary: "تجربة لوحة تحكم لنشاط في قطاع الضيافة." },
   dhahran: {
     kind: "موقع تعليمي",

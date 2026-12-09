@@ -58,6 +58,26 @@ export const workGroups: { title: string; items: Project[] }[] = [
     title: "Business websites",
     items: [
       {
+        slug: "traderslocation",
+        title: "Trader$Location",
+        kind: "Landing page for a trading app",
+        stack: ["Next.js", "TypeScript", "GSAP", "React Three Fiber"],
+        summary:
+          "A bilingual Arabic and English landing page for a trading app: a live gold price, scroll-driven motion and sound effects, with every subscribe button leading to the app's sign-up page.",
+        image: "/work/traderslocation.webp",
+        href: "https://devmaheremad.com/traderslocation-landing/",
+      },
+      {
+        slug: "sharyan",
+        title: "Aboud Al-Sharyan",
+        kind: "Marketing website for a trader",
+        stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
+        summary:
+          "An Arabic marketing website for a professional trader: his daily live stream at the New York open, his trading method and personal coaching, with scroll motion, sound effects and a live New York market clock.",
+        image: "/work/sharyan.webp",
+        href: "https://devmaheremad.com/sharyan/",
+      },
+      {
         slug: "coffee-talk",
         title: "Coffee Talk",
         kind: "Business dashboard",
