@@ -2,7 +2,7 @@
 // components and get their content as props, so each language's text ships only with its own page.
 import { ar, projectsAr, workGroupTitlesAr } from "./ar";
 import { caseStudies, experience, manifesto, profile, stats, workGroups } from "./site";
-import { companies } from "./stories";
+import { companies, deeperCounts } from "./stories";
 import { localePath, type Lang } from "@/lib/i18n";
 
 function need<T>(value: T | undefined, what: string): T {
@@ -22,6 +22,7 @@ export function homeContent(lang: Lang) {
         const c = companies.find((c) => c.name === x.company);
         return { ...x, href: c ? `/work/${c.slug}/` : undefined };
       }),
+      deeper: deeperCounts,
     };
   }
   if (ar.experience.length !== experience.length || ar.caseStudies.length !== caseStudies.length || ar.stats.length !== stats.length)
@@ -36,6 +37,7 @@ export function homeContent(lang: Lang) {
     })),
     caseStudies: ar.caseStudies,
     experience: ar.experience.map(({ slug, ...x }) => ({ ...x, href: slug ? localePath(`/work/${slug}/`, "ar") : undefined })),
+    deeper: deeperCounts,
   };
 }
 

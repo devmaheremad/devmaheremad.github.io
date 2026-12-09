@@ -5,7 +5,7 @@ import { usePagePath } from "@/lib/page-path";
 import { useEffect, useRef, useState } from "react";
 import { gsap, onReady, scramble } from "@/lib/motion";
 import { profile } from "@/content/site";
-import { companies } from "@/content/stories";
+import type { ChapterLink } from "@/content/stories";
 import { counterpart, isArPath, isNotFoundPath, localePath, UI, type Lang } from "@/lib/i18n";
 import ThemeToggle from "@/components/ThemeToggle";
 import SoundToggle from "@/components/SoundToggle";
@@ -51,7 +51,8 @@ function useClock(tz: string) {
   return time;
 }
 
-export default function Nav() {
+// The chapter links come from the layout (content/stories.ts, chapterLinks), so the stories stay out of this bundle.
+export default function Nav({ chapters }: { chapters: ChapterLink[] }) {
   const bar = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -313,7 +314,7 @@ export default function Nav() {
             <div className="mn-fade">
               <p className="eyebrow mb-4">{UI[lang].chapters}</p>
               <ul className="space-y-2">
-                {companies.map((c) => (
+                {chapters.map((c) => (
                   <li key={c.slug}>
                     <Link href={localePath(`/work/${c.slug}/`, lang)} prefetch={lost ? false : undefined} lang="en" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} data-transition={c.name} className="group flex items-baseline gap-3 text-lg">
                       <span className="eyebrow">{c.index}</span>

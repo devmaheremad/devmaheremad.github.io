@@ -3,18 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap, whenNear } from "@/lib/motion";
-import { caseStudiesLong, companies, stories, strengths } from "@/content/stories";
+import type { DeeperCounts } from "@/content/stories";
 import { localePath, type Lang } from "@/lib/i18n";
 
-const COUNTS = {
-  work: companies.length,
-  cases: caseStudiesLong.length,
-  strengths: strengths.length,
-  decisions: stories.filter((s) => s.decision).length,
-  stories: stories.length,
-};
-
-const T = {
+// The counts come from the server page (content/stories.ts, deeperCounts), so the stories stay out of this bundle.
+const text = (COUNTS: DeeperCounts) => ({
   en: {
     label: "Go deeper",
     h2: ["The long ", "version."],
@@ -41,10 +34,10 @@ const T = {
       { href: "/stories/", title: "القصص", note: "كل القصص، مع التصفية", count: COUNTS.stories },
     ],
   },
-};
+});
 
-export default function GoDeeper({ lang = "en" }: { lang?: Lang }) {
-  const t = T[lang];
+export default function GoDeeper({ lang = "en", counts }: { lang?: Lang; counts: DeeperCounts }) {
+  const t = text(counts)[lang];
   const rtl = lang === "ar";
   const root = useRef<HTMLElement>(null);
 

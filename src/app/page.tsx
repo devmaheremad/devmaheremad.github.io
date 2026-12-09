@@ -25,7 +25,7 @@ export default function Home() {
         <Work groups={c.workGroups} />
         <CaseStudies items={c.caseStudies} />
         <Experience items={c.experience} />
-        <GoDeeper />
+        <GoDeeper counts={c.deeper} />
         <Marquee />
       </main>
       <Contact index="08" />

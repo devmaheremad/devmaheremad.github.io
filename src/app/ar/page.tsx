@@ -62,7 +62,7 @@ export default function ArabicHome() {
         <Work lang="ar" groups={c.workGroups} />
         <CaseStudies lang="ar" items={c.caseStudies} />
         <Experience lang="ar" items={c.experience} />
-        <GoDeeper lang="ar" />
+        <GoDeeper lang="ar" counts={c.deeper} />
         <Marquee />
       </main>
       <Contact index="08" lang="ar" />
