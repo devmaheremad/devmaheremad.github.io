@@ -9,6 +9,7 @@ import PageTransition from "@/components/PageTransition";
 import LangSync from "@/components/LangSync";
 import SoundFx from "@/components/SoundFx";
 import { profile } from "@/content/site";
+import { chapterLinks } from "@/content/stories";
 import { NAME_VARIANTS, SITE_DESCRIPTION } from "@/lib/seo";
 import { THEME_BG, THEME_SCRIPT } from "@/lib/theme-script";
 import { body, display, mono } from "@/lib/fonts";
@@ -130,7 +131,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <Preloader />
         <Cursor />
-        <Nav />
+        <Nav chapters={chapterLinks} />
         <PageTransition />
         <LangSync />
         <SoundFx />

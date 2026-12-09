@@ -568,3 +568,16 @@ export const storyById = (id: string) => stories.find((s) => s.id === id)!;
 export const companyBySlug = (slug: string) => companies.find((c) => c.slug === slug)!;
 export const storiesFor = (slug: CompanySlug) => stories.filter((s) => s.company === slug);
 export const storyHref = (s: Story) => `/work/${s.company}/#${s.id}`;
+
+// What the site-wide menu and the homepage's "Go deeper" list need from this file, worked out on the server and passed
+// as props, so the stories themselves stay out of the browser bundle (components/Nav.tsx, components/GoDeeper.tsx).
+export const chapterLinks = companies.map(({ slug, index, name }) => ({ slug, index, name }));
+export type ChapterLink = (typeof chapterLinks)[number];
+export const deeperCounts = {
+  work: companies.length,
+  cases: caseStudiesLong.length,
+  strengths: strengths.length,
+  decisions: stories.filter((s) => s.decision).length,
+  stories: stories.length,
+};
+export type DeeperCounts = typeof deeperCounts;

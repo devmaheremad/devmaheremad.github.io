@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "@/lib/motion";
+import { gsap, whenNear } from "@/lib/motion";
 import type { Project } from "@/content/site";
 import { count, type Lang } from "@/lib/i18n";
 import { CAPTURE, halfSrcSet } from "@/lib/img";
@@ -61,20 +61,31 @@ export default function Work({ groups, lang = "en" }: { groups: { title: string;
     return () => io.disconnect();
   }, []);
 
+  // The rows rise in: set up when the visitor gets close (lib/motion.ts, whenNear), nothing to do while the page loads.
+  useEffect(
+    () =>
+      whenNear(root.current, () => {
+        const ctx = gsap.context(() => {
+          gsap.utils.toArray<HTMLElement>(".wk-row").forEach((row) => {
+            gsap.from(row.querySelectorAll(".wk-in"), {
+              yPercent: 100,
+              opacity: 0,
+              duration: 1.1,
+              ease: "expo.out",
+              stagger: 0.05,
+              scrollTrigger: { trigger: row, start: "top 88%" },
+            });
+          });
+        }, root);
+        return () => ctx.revert();
+      }),
+    [],
+  );
+
+  // The preview card follows the pointer from the start, so it opens where the pointer is even if the page was
+  // scrolled here with the wheel alone.
   useEffect(() => {
     const ctx = gsap.context(() => {
-      {
-        gsap.utils.toArray<HTMLElement>(".wk-row").forEach((row) => {
-          gsap.from(row.querySelectorAll(".wk-in"), {
-            yPercent: 100,
-            opacity: 0,
-            duration: 1.1,
-            ease: "expo.out",
-            stagger: 0.05,
-            scrollTrigger: { trigger: row, start: "top 88%" },
-          });
-        });
-      }
       if (!window.matchMedia("(pointer: fine)").matches) return;
       const el = preview.current!;
       gsap.set(el, { xPercent: -50, yPercent: -50, scale: 0.6, opacity: 0 });

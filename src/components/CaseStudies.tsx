@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/motion";
+import { gsap, whenNear } from "@/lib/motion";
 import { localePath, type Lang } from "@/lib/i18n";
 
 type CaseStudy = {
@@ -51,26 +51,31 @@ export default function CaseStudies({ items, lang = "en" }: { items: CaseStudy[]
   ] as const;
   const root = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".cs-item").forEach((item) => {
-        gsap.from(item.querySelectorAll(".cs-in"), {
-          y: 40,
-          opacity: 0,
-          duration: 1.1,
-          ease: "expo.out",
-          stagger: 0.05,
-          scrollTrigger: { trigger: item, start: "top 85%" },
-        });
-        gsap.fromTo(
-          item.querySelector(".cs-line"),
-          { scaleX: 0 },
-          { scaleX: 1, ease: "none", scrollTrigger: { trigger: item, start: "top 90%", end: "top 40%", scrub: true } },
-        );
-      });
-    }, root);
-    return () => ctx.revert();
-  }, []);
+  // Set up when the visitor gets close (lib/motion.ts, whenNear): nothing to do for it while the page loads.
+  useEffect(
+    () =>
+      whenNear(root.current, () => {
+        const ctx = gsap.context(() => {
+          gsap.utils.toArray<HTMLElement>(".cs-item").forEach((item) => {
+            gsap.from(item.querySelectorAll(".cs-in"), {
+              y: 40,
+              opacity: 0,
+              duration: 1.1,
+              ease: "expo.out",
+              stagger: 0.05,
+              scrollTrigger: { trigger: item, start: "top 85%" },
+            });
+            gsap.fromTo(
+              item.querySelector(".cs-line"),
+              { scaleX: 0 },
+              { scaleX: 1, ease: "none", scrollTrigger: { trigger: item, start: "top 90%", end: "top 40%", scrub: true } },
+            );
+          });
+        }, root);
+        return () => ctx.revert();
+      }),
+    [],
+  );
 
   return (
     <section ref={root} id="case-studies" data-sound="case-studies" className="px-5 py-[16vh] sm:px-10">

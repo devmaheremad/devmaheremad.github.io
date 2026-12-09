@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/motion";
+import { gsap, whenNear } from "@/lib/motion";
 import type { Lang } from "@/lib/i18n";
 
 type Job = { company: string; role: string; period: string; place: string; points: string[]; href?: string };
@@ -16,26 +16,31 @@ export default function Experience({ items, lang = "en" }: { items: Job[]; lang?
   const t = T[lang];
   const root = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".xp-item").forEach((item) => {
-        gsap.from(item.querySelectorAll(".xp-in"), {
-          y: 40,
-          opacity: 0,
-          duration: 1.1,
-          ease: "expo.out",
-          stagger: 0.06,
-          scrollTrigger: { trigger: item, start: "top 85%" },
-        });
-        gsap.fromTo(
-          item.querySelector(".xp-line"),
-          { scaleX: 0 },
-          { scaleX: 1, ease: "none", scrollTrigger: { trigger: item, start: "top 90%", end: "top 40%", scrub: true } },
-        );
-      });
-    }, root);
-    return () => ctx.revert();
-  }, []);
+  // Set up when the visitor gets close (lib/motion.ts, whenNear): nothing to do for it while the page loads.
+  useEffect(
+    () =>
+      whenNear(root.current, () => {
+        const ctx = gsap.context(() => {
+          gsap.utils.toArray<HTMLElement>(".xp-item").forEach((item) => {
+            gsap.from(item.querySelectorAll(".xp-in"), {
+              y: 40,
+              opacity: 0,
+              duration: 1.1,
+              ease: "expo.out",
+              stagger: 0.06,
+              scrollTrigger: { trigger: item, start: "top 85%" },
+            });
+            gsap.fromTo(
+              item.querySelector(".xp-line"),
+              { scaleX: 0 },
+              { scaleX: 1, ease: "none", scrollTrigger: { trigger: item, start: "top 90%", end: "top 40%", scrub: true } },
+            );
+          });
+        }, root);
+        return () => ctx.revert();
+      }),
+    [],
+  );
 
   return (
     <section ref={root} id="experience" data-sound="experience" className="px-5 py-[16vh] sm:px-10">
