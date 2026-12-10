@@ -9,9 +9,9 @@ type Section = { h: string; p: string; link?: { href: string; label: string; ltr
 const GITHUB_PRIVACY = "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement";
 
 // What the site really does (checked 2026-12-08 in a browser: no cookies, no requests to other sites). Update it when
-// that changes, first of all when Cloudflare Web Analytics is turned on. "My publishing app" (2026-12-10) is the
-// privacy policy and data-deletion page of the Meta app "Maher Content Publisher" (Career Content Bot, D-54): it only
-// posts to his own Instagram account and Facebook Page.
+// that changes, first of all when Cloudflare Web Analytics is turned on. "My publishing apps" (2026-12-10) is the
+// privacy policy and data-deletion page of the Meta apps "Maher Content Publisher" (his Instagram account) and "Maher
+// Page Publisher" (his Facebook Page) (Career Content Bot, D-54 / D-55): they only post to his own accounts.
 const COPY: Record<Lang, { title: string; description: string; eyebrow: string; h1: readonly [string, string]; lead: string; sections: Section[]; updated: string }> = {
   en: {
     title: "Privacy",
@@ -39,8 +39,8 @@ const COPY: Record<Lang, { title: string; description: string; eyebrow: string; 
         link: { href: `mailto:${profile.email}`, label: profile.email, ltr: true },
       },
       {
-        h: "My publishing app",
-        p: "Maher Content Publisher is a Meta app I use to publish my own posts to my Instagram account and my Facebook Page. It works only with those two accounts of mine. It does not read, collect or store anything about anyone else. To ask about it, or to ask me to delete anything, email me.",
+        h: "My publishing apps",
+        p: "Maher Content Publisher and Maher Page Publisher are two Meta apps I use to publish my own posts: the first to my Instagram account, the second to my Facebook Page. They work only with those two accounts of mine. They do not read, collect or store anything about anyone else. To ask about them, or to ask me to delete anything, email me.",
         link: { href: `mailto:${profile.email}`, label: profile.email, ltr: true },
       },
       {
@@ -76,8 +76,8 @@ const COPY: Record<Lang, { title: string; description: string; eyebrow: string; 
         link: { href: `mailto:${profile.email}`, label: profile.email, ltr: true },
       },
       {
-        h: "تطبيق النشر الخاص بي",
-        p: "Maher Content Publisher تطبيق على Meta أستخدمه لنشر منشوراتي على حسابي في Instagram وصفحتي على Facebook. يعمل مع هذين الحسابين فقط، ولا يقرأ أي شيء عن أي شخص آخر ولا يجمعه ولا يخزّنه. للسؤال عنه، أو لطلب حذف أي شيء، راسلني.",
+        h: "تطبيقات النشر الخاصة بي",
+        p: "Maher Content Publisher وMaher Page Publisher تطبيقان على Meta أستخدمهما لنشر منشوراتي: الأول على حسابي في Instagram، والثاني على صفحتي في Facebook. يعملان مع هذين الحسابين فقط، ولا يقرآن أي شيء عن أي شخص آخر ولا يجمعانه ولا يخزّنانه. للسؤال عنهما، أو لطلب حذف أي شيء، راسلني.",
         link: { href: `mailto:${profile.email}`, label: profile.email, ltr: true },
       },
       {
