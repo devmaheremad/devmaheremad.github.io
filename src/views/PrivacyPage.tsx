@@ -9,7 +9,9 @@ type Section = { h: string; p: string; link?: { href: string; label: string; ltr
 const GITHUB_PRIVACY = "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement";
 
 // What the site really does (checked 2026-12-08 in a browser: no cookies, no requests to other sites). Update it when
-// that changes, first of all when Cloudflare Web Analytics is turned on.
+// that changes, first of all when Cloudflare Web Analytics is turned on. "My publishing app" (2026-12-10) is the
+// privacy policy and data-deletion page of the Meta app "Maher Content Publisher" (Career Content Bot, D-54): it only
+// posts to his own Instagram account and Facebook Page.
 const COPY: Record<Lang, { title: string; description: string; eyebrow: string; h1: readonly [string, string]; lead: string; sections: Section[]; updated: string }> = {
   en: {
     title: "Privacy",
@@ -37,11 +39,16 @@ const COPY: Record<Lang, { title: string; description: string; eyebrow: string; 
         link: { href: `mailto:${profile.email}`, label: profile.email, ltr: true },
       },
       {
+        h: "My publishing app",
+        p: "Maher Content Publisher is a Meta app I use to publish my own posts to my Instagram account and my Facebook Page. It works only with those two accounts of mine. It does not read, collect or store anything about anyone else. To ask about it, or to ask me to delete anything, email me.",
+        link: { href: `mailto:${profile.email}`, label: profile.email, ltr: true },
+      },
+      {
         h: "Planned: visit counts",
         p: "I plan to turn on Cloudflare Web Analytics to count visits. It sets no cookies and stores nothing in your browser. This page will say so when it is on.",
       },
     ],
-    updated: "Last updated: 8 December 2026",
+    updated: "Last updated: 10 December 2026",
   },
   ar: {
     title: "الخصوصية",
@@ -69,11 +76,16 @@ const COPY: Record<Lang, { title: string; description: string; eyebrow: string; 
         link: { href: `mailto:${profile.email}`, label: profile.email, ltr: true },
       },
       {
+        h: "تطبيق النشر الخاص بي",
+        p: "Maher Content Publisher تطبيق على Meta أستخدمه لنشر منشوراتي على حسابي في Instagram وصفحتي على Facebook. يعمل مع هذين الحسابين فقط، ولا يقرأ أي شيء عن أي شخص آخر ولا يجمعه ولا يخزّنه. للسؤال عنه، أو لطلب حذف أي شيء، راسلني.",
+        link: { href: `mailto:${profile.email}`, label: profile.email, ltr: true },
+      },
+      {
         h: "مخطَّط له: عدّ الزيارات",
         p: "أنوي تفعيل Cloudflare Web Analytics لعدّ الزيارات. لا يضع ملفات تعريف ارتباط ولا يخزّن شيئًا في متصفحك. سأذكر ذلك في هذه الصفحة عند تفعيله.",
       },
     ],
-    updated: "آخر تحديث: 8 ديسمبر 2026",
+    updated: "آخر تحديث: 10 ديسمبر 2026",
   },
 };
 

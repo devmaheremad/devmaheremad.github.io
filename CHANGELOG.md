@@ -9,6 +9,8 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 ### Added
 - Two client sites in Work, Business websites, in English and Arabic: the Trader$Location landing page and Aboud
   Al-Sharyan's marketing website, each with a 1440 x 900 capture and its 720 px copy.
+- Privacy page, English and Arabic: "My publishing app", the privacy and data-deletion text for the Meta app
+  Maher Content Publisher, which only posts to the owner's own Instagram account and Facebook Page.
 
 ## [1.0.0] - 2026-12-08
 
