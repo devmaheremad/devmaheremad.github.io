@@ -74,14 +74,14 @@ export const sailors: Record<Lang, SailorsContent> = {
           },
           {
             label: "What I built",
-            text: "A site that moves and feels Saudi: an animated Al Khobar skyline in the hero, Arabic words behind the headings, an interactive map of the Kingdom's regions, a live Vision 2030 countdown and the Hijri date beside Al Khobar's clock. In Arabic and English, with sound.",
+            text: "A site that moves and feels Saudi: an opening scene at sea where The Sailors' sail rides the swell in 3D, an animated Al Khobar skyline in the hero, an interactive map from the Kingdom across the Gulf to the Levant, and the Hijri date beside Al Khobar's clock. In Arabic and English, with sound.",
           },
           {
             label: "Now",
             text: "Every enquiry from the contact form reaches the team as an email designed in the site's own style.",
           },
         ],
-        chips: ["Next.js", "Arabic & English", "Animated hero", "Interactive map", "Sound design", "Branded emails"],
+        chips: ["Next.js", "Arabic & English", "Animated hero", "3D intro", "Interactive map", "Sound design", "Branded emails"],
       },
       {
         slug: "the-sailors-art",
@@ -162,14 +162,14 @@ export const sailors: Record<Lang, SailorsContent> = {
           },
           {
             label: "ما بنيته",
-            text: "موقع يتحرك ويشبه السعودية: أفق الخُبر متحركًا في الواجهة، وكلمات عربية خلف العناوين، وخريطة تفاعلية لمناطق المملكة، وعدّاد حي لرؤية 2030، والتاريخ الهجري بجانب ساعة الخُبر. بالعربي والإنجليزي، ومع صوت.",
+            text: "موقع يتحرك ويشبه السعودية: مشهد افتتاحي في البحر يركب فيه شراع The Sailors الموج بتقنية ثلاثية الأبعاد، وأفق الخُبر متحركًا في الواجهة، وخريطة تفاعلية من المملكة عبر الخليج حتى بلاد الشام، والتاريخ الهجري بجانب ساعة الخُبر. بالعربي والإنجليزي، ومع صوت.",
           },
           {
             label: "الآن",
             text: "كل رسالة من نموذج التواصل تصل إلى الفريق كبريد مصمم بأسلوب الموقع نفسه.",
           },
         ],
-        chips: ["Next.js", "عربي وإنجليزي", "واجهة متحركة", "خريطة تفاعلية", "تصميم صوتي", "رسائل بهوية الموقع"],
+        chips: ["Next.js", "عربي وإنجليزي", "واجهة متحركة", "مقدمة ثلاثية الأبعاد", "خريطة تفاعلية", "تصميم صوتي", "رسائل بهوية الموقع"],
       },
       {
         slug: "the-sailors-art",
