@@ -2,6 +2,8 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import type { FieldSlug } from "@/content/fields";
+import { fetchFirstPicture, firstPicture } from "@/lib/field-photos";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/motion";
 import { sfx } from "@/lib/sound";
 
@@ -49,6 +51,7 @@ export default function PageTransition() {
       const to = url.pathname + url.search + url.hash;
       // Start fetching now, while the curtain closes (the language switch is not prefetched).
       router.prefetch(to);
+      if (a.dataset.photo) fetchFirstPicture(a.dataset.photo as FieldSlug);
       if (prefersReducedMotion() || covering.current) {
         router.push(to, { scroll: false });
         return;
@@ -94,11 +97,19 @@ export default function PageTransition() {
       if (location.hash) setTimeout(() => scrollToHash(location.hash), 500);
     });
     if (covering.current) {
-      window.setTimeout(() => sfx("land"), 200);
-      gsap.timeline({ delay: 0.15, onComplete: () => void (covering.current = false) })
-        .to(label.current, { yPercent: -110, duration: 0.4, ease: "expo.in" })
-        .to(curtain.current, { yPercent: -100, duration: 0.85, ease: "expo.inOut" }, "-=0.1")
-        .set(curtain.current, { yPercent: 100 });
+      let lifted = false;
+      const lift = () => {
+        if (lifted) return;
+        lifted = true;
+        window.setTimeout(() => sfx("land"), 200);
+        gsap.timeline({ delay: 0.15, onComplete: () => void (covering.current = false) })
+          .to(label.current, { yPercent: -110, duration: 0.4, ease: "expo.in" })
+          .to(curtain.current, { yPercent: -100, duration: 0.85, ease: "expo.inOut" }, "-=0.1")
+          .set(curtain.current, { yPercent: 100 });
+      };
+      // The curtain stays until the picture the new page opens on is decoded (0.6s at most).
+      firstPicture().then(lift);
+      setTimeout(lift, 600);
     }
     return () => cancelAnimationFrame(id);
   }, [pathname]);

@@ -12,7 +12,7 @@ export function fieldsIndexMetadata(lang: Lang) {
   return pageMetadata({ title: t.title, description: t.description, path: "/business/", image: fieldImage("business", lang, t.title), lang });
 }
 
-// Every field in one place: the nine scenes stand on a ring that keeps turning.
+// Every field in one place: the nine photos stand on a ring that keeps turning.
 export default function FieldsIndex({ lang }: { lang: Lang }) {
   const t = fieldsUi[lang];
   return (
@@ -38,7 +38,7 @@ export default function FieldsIndex({ lang }: { lang: Lang }) {
             <ul>
               {FIELD_SLUGS.map((s, i) => (
                 <li key={s} style={{ "--i": i } as CSSProperties} dir={lang === "ar" ? "rtl" : "ltr"}>
-                  <FieldCard slug={s} lang={lang} />
+                  <FieldCard slug={s} lang={lang} eager />
                 </li>
               ))}
             </ul>

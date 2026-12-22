@@ -6,6 +6,23 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-22
+
+### Changed
+- The pages for businesses show real photographs instead of scenes drawn in code: five per field, hanging in a room that
+  never stops moving and turns with the scroll. The cards, `/business/` and the link previews show them too. The photos
+  are from Unsplash (`docs/LICENSES.md`), and each page says they are an example.
+- These pages open with the short loading screen, which waits for the first photo. The page curtain waits for it too.
+
+### Fixed
+- The freeze right after one of these pages opened: the scene was being built while the page was already moving. Nothing
+  heavy runs there any more.
+- On a phone held sideways, the headline of these pages no longer runs into the menu.
+
+### Removed
+- The nine scenes, their films and `scripts/film/`. `scripts/make-field-photos.py` and `scripts/make-og-images.mjs` make
+  the photos and the previews.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added
@@ -84,7 +101,8 @@ The site as built from 2026-11-03 to 2026-12-03 (`main` at `87705b1`), before an
 - Open Graph images, canonical URLs, structured data, sitemap and robots.
 - Custom domain devmaheremad.com on GitHub Pages.
 
-[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.0...main
+[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.1...main
+[1.1.1]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/devmaheremad/devmaheremad.github.io/compare/87705b1...v1.0.0
 [0.1.0]: https://github.com/devmaheremad/devmaheremad.github.io/tree/87705b1

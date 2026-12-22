@@ -64,5 +64,22 @@ MPL-2.0 and LGPL cover only those tools' own files. Nothing from them is copied 
 
 - **`public/work/`**: screenshots of client and employer products. They belong to their owners. **Owner to confirm:**
   written permission to show each one (left for the owner, 2026-12-08).
-- **`public/og/`, the icons and the 3D hero**: made for this site.
+- **`public/fields/`** (the photos of the pages for businesses): from Unsplash, under the
+  [Unsplash License](https://unsplash.com/license): free for commercial use, no credit required, not to be sold as they
+  are. They are examples, not client work, and each page says so. `scripts/make-field-photos.py` holds the list.
+
+  | Field | 0 (opening) | 1 | 2 | 3 | 4 |
+  | --- | --- | --- | --- | --- | --- |
+  | restaurants | [3lnsCAQm23U](https://unsplash.com/photos/3lnsCAQm23U) | [-AlYYc8JRAs](https://unsplash.com/photos/-AlYYc8JRAs) | [boaDpmC-_Xo](https://unsplash.com/photos/boaDpmC-_Xo) | [AU7rer-XroA](https://unsplash.com/photos/AU7rer-XroA) | [0RqG0TMr5I8](https://unsplash.com/photos/0RqG0TMr5I8) |
+  | cafes | [nzyzAUsbV0M](https://unsplash.com/photos/nzyzAUsbV0M) | [_FilM6g6DEQ](https://unsplash.com/photos/_FilM6g6DEQ) | [vXu9QbMNTEk](https://unsplash.com/photos/vXu9QbMNTEk) | [obV_LM0KjxY](https://unsplash.com/photos/obV_LM0KjxY) | [xhKG01FN2uk](https://unsplash.com/photos/xhKG01FN2uk) |
+  | sweets | [WddjbJWlQ34](https://unsplash.com/photos/WddjbJWlQ34) | [A6RzCIiQUKs](https://unsplash.com/photos/A6RzCIiQUKs) | [Ep0guUBbbfQ](https://unsplash.com/photos/Ep0guUBbbfQ) | [cFiuE9O2Md8](https://unsplash.com/photos/cFiuE9O2Md8) | [go3DT3PpIw4](https://unsplash.com/photos/go3DT3PpIw4) |
+  | fast-food | [sc5sTPMrVfk](https://unsplash.com/photos/sc5sTPMrVfk) | [PxJ9zkM2wdA](https://unsplash.com/photos/PxJ9zkM2wdA) | [SQ1vUOxSIZc](https://unsplash.com/photos/SQ1vUOxSIZc) | [CK6tjAIMJWM](https://unsplash.com/photos/CK6tjAIMJWM) | [wPgIiL4DDug](https://unsplash.com/photos/wPgIiL4DDug) |
+  | clinics | [e7MJLM5VGjY](https://unsplash.com/photos/e7MJLM5VGjY) | [oLtNPzG0_uU](https://unsplash.com/photos/oLtNPzG0_uU) | [hIgeoQjS_iE](https://unsplash.com/photos/hIgeoQjS_iE) | [VckdJzo7ig0](https://unsplash.com/photos/VckdJzo7ig0) | [X8Y3CJA0aNs](https://unsplash.com/photos/X8Y3CJA0aNs) |
+  | beauty | [UMarDF260aY](https://unsplash.com/photos/UMarDF260aY) | [sbZi_DLSjzo](https://unsplash.com/photos/sbZi_DLSjzo) | [SyCC0GQi5S4](https://unsplash.com/photos/SyCC0GQi5S4) | [BpGLWQc3ra4](https://unsplash.com/photos/BpGLWQc3ra4) | [ETBn5k2xuHw](https://unsplash.com/photos/ETBn5k2xuHw) |
+  | gyms | [WH-RyVhNEes](https://unsplash.com/photos/WH-RyVhNEes) | [uwk8IS-HfJ8](https://unsplash.com/photos/uwk8IS-HfJ8) | [GQuXJnv4t60](https://unsplash.com/photos/GQuXJnv4t60) | [ZYNg5xkuDts](https://unsplash.com/photos/ZYNg5xkuDts) | [iW79tgCbiMs](https://unsplash.com/photos/iW79tgCbiMs) |
+  | hotels | [_twiIcIsp2s](https://unsplash.com/photos/_twiIcIsp2s) | [MOMg_740mgQ](https://unsplash.com/photos/MOMg_740mgQ) | [VnACB-m22es](https://unsplash.com/photos/VnACB-m22es) | [T5pL6ciEn-I](https://unsplash.com/photos/T5pL6ciEn-I) | [v1yEQyTK1hE](https://unsplash.com/photos/v1yEQyTK1hE) |
+  | shops | [KfqgYzoH3Vk](https://unsplash.com/photos/KfqgYzoH3Vk) | [WPpnBH2jdFM](https://unsplash.com/photos/WPpnBH2jdFM) | [mS_QzcElEAo](https://unsplash.com/photos/mS_QzcElEAo) | [IZDEH8Qd7Cg](https://unsplash.com/photos/IZDEH8Qd7Cg) | [nfLosdbjQQo](https://unsplash.com/photos/nfLosdbjQQo) |
+
+- **`public/og/`, the icons and the 3D hero**: made for this site; the previews of the pages for businesses show the photos
+  above.
 - **Sound effects**: synthesized in code (`src/lib/sound.ts`). There are no audio files.

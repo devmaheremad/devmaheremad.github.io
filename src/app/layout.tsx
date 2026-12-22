@@ -9,6 +9,7 @@ import Nav from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
 import LangSync from "@/components/LangSync";
 import SoundFx from "@/components/SoundFx";
+import { FIELD_SLUGS } from "@/content/fields";
 import { profile } from "@/content/site";
 import { chapterLinks } from "@/content/stories";
 import { NAME_VARIANTS, SITE_DESCRIPTION } from "@/lib/seo";
@@ -115,13 +116,17 @@ const structuredData = {
 // Dark is the default theme; the browser bar turns light only for a visitor who picked light (lib/theme.ts).
 export const viewport: Viewport = { themeColor: THEME_BG.dark };
 
+// The pages for businesses are opened from a WhatsApp message by people who came to see one thing: the loading screen plays
+// its short version there from the first visit on (globals.css, .pl-quick).
+const SHORT_LOADER = `if(/^\\/(ar\\/)?(business|${FIELD_SLUGS.join("|")})\\//.test(location.pathname))document.documentElement.classList.add("pl-quick")`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The Arabic page's static HTML gets lang="ar" dir="rtl" after the build (scripts/flatten-segments.mjs); LangSync keeps it right on client navigation.
     // data-theme is set in <head> before the first paint, so it differs from the server HTML: suppressHydrationWarning.
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + SHORT_LOADER }} />
         {/* Without JavaScript the loading screen would never lift: hide it so the page itself shows. */}
         <noscript dangerouslySetInnerHTML={{ __html: "<style>[data-preloader]{display:none!important}</style>" }} />
       </head>

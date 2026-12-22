@@ -46,11 +46,11 @@ export default function FieldPage({ slug, lang }: { slug: string; lang: Lang }) 
           {/* Where "See what it holds" lands: the first chapter. */}
           <span id="inside" aria-hidden className="absolute top-[calc(16.7%+90px)]" />
           <div className="field-pin">
-            <FieldStage slug={slug} rtl={lang === "ar"} labels={{ hold: t.hold, play: t.play }} />
+            <FieldStage key={slug} slug={slug} rtl={lang === "ar"} labels={{ hold: t.hold, play: t.play }} />
 
             <div data-panel data-on="1" className="field-panel">
               <div>
-                {/* On a phone the scene stands where this line would be. */}
+                {/* On a phone the photo hangs where this line would be. */}
                 <div className="hidden sm:block">
                   <Crumbs items={[{ name: t.businesses, href: "/business/" }, { name: f.name }]} lang={lang} />
                 </div>

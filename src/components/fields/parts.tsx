@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { FIELD_COLOURS, FIELD_SLUGS, fields, type FieldSlug } from "@/content/fields";
 import { profile } from "@/content/site";
+import { cardPhoto } from "@/lib/field-photos";
 import { localePath, type Lang } from "@/lib/i18n";
 
 /** The field's colours as CSS variables; fields.css picks the pair of the current theme. */
@@ -22,15 +23,13 @@ export function WriteButton({ message, label }: { message: string; label: string
   );
 }
 
-export function FieldCard({ slug, lang, tabIndex }: { slug: FieldSlug; lang: Lang; tabIndex?: number }) {
+export function FieldCard({ slug, lang, tabIndex, eager }: { slug: FieldSlug; lang: Lang; tabIndex?: number; eager?: boolean }) {
   const f = fields[lang][slug];
   return (
-    <Link href={localePath(`/${slug}/`, lang)} prefetch={false} tabIndex={tabIndex} data-transition={f.name} className="field-card" style={fieldVars(slug)}>
+    <Link href={localePath(`/${slug}/`, lang)} prefetch={false} tabIndex={tabIndex} data-transition={f.name} data-photo={slug} className="field-card" style={fieldVars(slug)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the files are sized WebP */}
-      <img className="field-still-dark" src={`/fields/${slug}-dark-480.webp`} alt="" width={480} height={360} loading="lazy" />
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the files are sized WebP */}
-      <img className="field-still-light" src={`/fields/${slug}-light-480.webp`} alt="" width={480} height={360} loading="lazy" />
-      <span className="relative p-5 font-display text-lg font-bold leading-tight sm:text-xl">{f.name}</span>
+      <img {...cardPhoto(slug)} sizes="(min-width: 640px) 20rem, 56vw" alt="" width={480} height={384} loading={eager ? "eager" : "lazy"} decoding="async" />
+      <span className="p-5 font-display text-lg font-bold leading-tight sm:text-xl">{f.name}</span>
     </Link>
   );
 }

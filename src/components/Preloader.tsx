@@ -4,6 +4,7 @@ import { usePagePath } from "@/lib/page-path";
 import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion, READY_EVENT } from "@/lib/motion";
 import { isArPath } from "@/lib/i18n";
+import { firstPicture } from "@/lib/field-photos";
 
 // The "M." mark in Syne 800, the site's display font (the same glyphs as the favicon), as SVG paths:
 // the M from x 0 to 1440 with its baseline at y 640 (drawn from its bottom-left corner), then the square dot.
@@ -127,14 +128,15 @@ export default function Preloader() {
     }
     tl.add(() => setGone(true));
 
-    // Start once the fonts are in (2.5s at most), so the first frame of the site is its final look.
+    // Start once the fonts and the page's first picture are in (2.5s at most), so the first frame of the site is its
+    // final look.
     let started = false;
     const start = () => {
       if (started) return;
       started = true;
       tl.play();
     };
-    document.fonts.ready.then(start);
+    Promise.all([document.fonts.ready, firstPicture()]).then(start);
     const fallback = window.setTimeout(start, 2500);
     return () => {
       window.clearTimeout(fallback);

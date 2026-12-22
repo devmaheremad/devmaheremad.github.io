@@ -31,7 +31,7 @@ React, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Sass, Material UI, T
 - [Strengths](https://devmaheremad.com/strengths/)
 - [Decisions](https://devmaheremad.com/decisions/)
 - [Stories](https://devmaheremad.com/stories/)
-- [For businesses](https://devmaheremad.com/business/): websites with a 3D scene for restaurants, cafés, sweets and bakeries, fast food, clinics, beauty salons, gyms, hotels and shops, one page per field
+- [For businesses](https://devmaheremad.com/business/): 3D websites for restaurants, cafés, sweets and bakeries, fast food, clinics, beauty salons, gyms, hotels and shops, one page per field
 - Every page also exists in Arabic under /ar/: [الفصول](https://devmaheremad.com/ar/work/), [دراسات الحالة](https://devmaheremad.com/ar/case-studies/), [نقاط القوة](https://devmaheremad.com/ar/strengths/), [القرارات](https://devmaheremad.com/ar/decisions/), [القصص](https://devmaheremad.com/ar/stories/)، [مواقع للأعمال](https://devmaheremad.com/ar/business/)
 
 ## Contact
