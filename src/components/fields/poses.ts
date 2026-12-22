@@ -1,45 +1,58 @@
 import { PHOTO_COUNT } from "@/lib/field-photos";
 
-/** The screen, and the frame of a photo at full size, in px. */
-export type Room = { W: number; H: number; w: number; h: number; tall: boolean };
-/** Where a photo hangs on one screen of the story: px from its place in fields.css, degrees, share of the full size, and
- *  whether it is seen. x and the turns are written left to right; Arabic mirrors them. A higher `order` hangs in front. */
-export type Pose = { x: number; y: number; turn: number; roll: number; size: number; o: 0 | 1; order: number };
+/** The screen, and the frame of a photo at full size, in px: `level` is how far the photos' place is below the middle of
+ *  the screen, `eye` the reader's distance (perspective), `floor` where the text of the closing screen begins. */
+export type Room = { W: number; H: number; w: number; h: number; tall: boolean; level: number; eye: number; floor: number };
+/** The path the photos circle on, for one screen of the story, in px from their place in fields.css: its middle, how far
+ *  it reaches sideways, up behind and down in front, and its depth. `steep` is how short the way from behind to the front
+ *  is, `card` and `big` are the sizes of a photo on the path and of the one in the middle, as shares of the frame.
+ *  Written left to right; Arabic mirrors it. */
+export type Orbit = { x: number; y: number; across: number; up: number; down: number; deep: number; steep: number; card: number; big: number };
 
 /** Which side the large photo stands on, opposite the text: end, start, end, start, end, then the middle. */
-export const sideOf = (screen: number): number => (screen >= 5 ? 0 : screen % 2 ? -1 : 1);
+export const sideOf = (screen: number): number => (screen >= PHOTO_COUNT ? 0 : screen % 2 ? -1 : 1);
 
-// Five screens with one large photo each, then the closing one with all five together. On each screen a photo has one of
-// five roles, by how many screens it is away: 0 large, 1 and 2 the small cards that come next, 3 waiting, 4 just gone.
-// The order of the roles is also the order of depth, so nothing jumps in front of anything while they trade places.
-export function posesFor({ W, H, w, h, tall }: Room): Pose[][] {
-  const main = tall ? 0 : W * 0.215;
-  const small = (role: 1 | 2, side: number): Pose =>
-    role === 1
-      ? { x: side * (main + w * (tall ? 0.31 : 0.33)), y: h * (tall ? 0.36 : 0.31), turn: -side * 14, roll: side * 2.5, size: tall ? 0.36 : 0.35, o: 1, order: 1 }
-      : { x: side * (main - w * 0.36), y: -h * (tall ? 0.36 : 0.42), turn: side * 10, roll: -side * 3, size: tall ? 0.29 : 0.27, o: 1, order: 2 };
-  const arc = (n: number): Pose => {
-    const k = n - (PHOTO_COUNT - 1) / 2;
-    const far = Math.abs(k);
-    if (tall) {
-      // A phone is too narrow for five in a row: the middle one, and one at each of its corners.
-      const row = n % 2 === (k < 0 ? 0 : 1) ? -1 : 1;
-      return { x: Math.sign(k) * W * 0.31, y: far ? row * h * 0.29 : 0, turn: -Math.sign(k) * 12, roll: Math.sign(k) * row * 2, size: far ? 0.36 : 0.52, o: 1, order: far ? 0 : 1 };
-    }
-    const x = Math.sign(k) * [0, w * 0.45, w * 0.79][far];
-    return { x, y: h * [0, 0.02, 0.07][far] - H * 0.14, turn: -k * 13, roll: k * 1.5, size: [0.5, 0.38, 0.29][far], o: 1, order: 4 - far };
+// Five screens with one large photo in the middle of the path, then the closing one: no photo in the middle, and all
+// five on a wide ring. The path leaves the side of the text free, and on a phone the text below it.
+export function orbitsFor({ W, H, w, h, tall, level, eye, floor }: Room): Orbit[] {
+  const round = (side: number): Orbit =>
+    tall
+      ? { x: 0, y: 0, across: w * 0.56, up: h * 0.43, down: h * 0.35, deep: w * 0.42, steep: 5, card: 0.25, big: 0.8 }
+      : { x: side * W * 0.264, y: 0, across: w * 0.56, up: h * 0.5, down: h * 0.36, deep: w * 0.36, steep: 5, card: 0.21, big: 0.81 };
+  // On a wide screen the closing ring stands right above its text, however low the screen is.
+  const deep = W * 0.24;
+  const closer = eye / (eye - deep);
+  const card = Math.min(0.4, ((floor - 100) * 0.78) / (h * closer));
+  const wide: Orbit = tall
+    ? { x: 0, y: 0, across: W * 0.33, up: h * 0.2, down: h * 0.2, deep: w * 0.5, steep: 0.6, card: 0.38, big: 0.38 }
+    : { x: 0, y: (floor - 32 - H / 2) / closer - h * (card / 2 + 0.12) - level, across: W * 0.33, up: h * 0.12, down: h * 0.1, deep, steep: 0.6, card, big: card };
+  return [...Array.from({ length: PHOTO_COUNT }, (_, s) => round(sideOf(s))), wide];
+}
+
+/** One photo in the room: px, degrees, and its share of the full size. `rank` says which photo is drawn over which: the
+ *  cards behind, then the photo in the middle (or the two that trade places), then the cards in front. */
+export type Place = { x: number; y: number; z: number; turn: number; size: number; rank: number };
+
+/** Where photo `n` is. `cam` is the place on the story (0 to 5), `spin` how far the ring has turned, in radians. */
+export function placeOf(n: number, cam: number, spin: number, o: Orbit): Place {
+  const angle = (n / PHOTO_COUNT) * Math.PI * 2 + spin;
+  const side = Math.sin(angle);
+  const front = Math.cos(angle);
+  // 1 in the middle, 0 on the path.
+  const mid = Math.max(0, 1 - Math.abs(cam - n));
+  const out = 1 - mid;
+  // Two photos trade places like a revolving door: halfway they stand side by side, the new one on the side they move to.
+  const next = Math.min(PHOTO_COUNT - 1, Math.floor(cam) + 1);
+  const door = cam < PHOTO_COUNT - 1 ? 4 * mid * out * (n > cam ? 1 : -1) * sideOf(next) : 0;
+  // Around a large photo a card comes from behind to the front in a short stretch at the side, where it is clear of it.
+  // `across` is as wide as that takes.
+  const depth = (Math.tanh(front * o.steep) / Math.tanh(o.steep)) * out;
+  return {
+    x: (side * out * out + door * 0.95) * o.across,
+    y: ((o.down - o.up) / 2 + (front * (o.down + o.up)) / 2) * out * out,
+    z: depth * o.deep,
+    turn: side * 24 * out,
+    size: o.card + (o.big - o.card) * mid,
+    rank: mid > 0.002 ? depth * 0.5 : Math.sign(depth) + depth,
   };
-  const screens = Array.from({ length: PHOTO_COUNT }, (_, s) =>
-    Array.from({ length: PHOTO_COUNT }, (_, n): Pose => {
-      const role = (n - s + PHOTO_COUNT) % PHOTO_COUNT;
-      const side = sideOf(s);
-      if (role === 0) return { x: side * main, y: 0, turn: -side * 8, roll: 0, size: 1, o: 1, order: 0 };
-      if (role === 1 || role === 2) return small(role, side);
-      // Waiting where it will appear, small and unseen.
-      if (role === 3) return { ...(s === PHOTO_COUNT - 1 ? arc(n) : small(2, sideOf(s + 1))), size: 0.12, o: 0, order: 3 };
-      // Gone past the reader, on the side it stood on.
-      return { x: -side * (W * 0.62 + w * 0.8), y: -h * 0.08, turn: side * 38, roll: -side * 4, size: 1.35, o: 0, order: 4 };
-    }),
-  );
-  return [...screens, Array.from({ length: PHOTO_COUNT }, (_, n) => arc(n))];
 }

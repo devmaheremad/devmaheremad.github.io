@@ -16,7 +16,7 @@ export const stagePhoto = (slug: FieldSlug, n: number) => ({
 /** The same photo 0 on a card. */
 export const cardPhoto = (slug: FieldSlug) => ({
   src: file(slug, 0, 800),
-  srcSet: `${file(slug, 0, 480)} 480w, ${file(slug, 0, 800)} 800w`,
+  srcSet: [480, 800, 1440].map((w) => `${file(slug, 0, w)} ${w}w`).join(", "),
 });
 
 /** Starts loading the photo a field's page opens on, while the curtain is still closing over the page before it. */

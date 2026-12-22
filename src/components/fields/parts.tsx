@@ -23,12 +23,19 @@ export function WriteButton({ message, label }: { message: string; label: string
   );
 }
 
-export function FieldCard({ slug, lang, tabIndex, eager }: { slug: FieldSlug; lang: Lang; tabIndex?: number; eager?: boolean }) {
+// How wide the photo is drawn on a card: it covers the card's height.
+const CARD_SIZES = {
+  row: "(min-width: 640px) 25rem, 23rem",
+  ring: "(min-width: 640px) 27rem, 14rem",
+  grid: "(min-width: 640px) 42vw, 70vw",
+};
+
+export function FieldCard({ slug, lang, tabIndex, place }: { slug: FieldSlug; lang: Lang; tabIndex?: number; place: keyof typeof CARD_SIZES }) {
   const f = fields[lang][slug];
   return (
     <Link href={localePath(`/${slug}/`, lang)} prefetch={false} tabIndex={tabIndex} data-transition={f.name} data-photo={slug} className="field-card" style={fieldVars(slug)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- static export (no image optimizer); the files are sized WebP */}
-      <img {...cardPhoto(slug)} sizes="(min-width: 640px) 20rem, 56vw" alt="" width={480} height={384} loading={eager ? "eager" : "lazy"} decoding="async" />
+      <img {...cardPhoto(slug)} sizes={CARD_SIZES[place]} alt="" width={480} height={384} loading={place === "ring" ? "eager" : "lazy"} decoding="async" />
       <span className="p-5 font-display text-lg font-bold leading-tight sm:text-xl">{f.name}</span>
     </Link>
   );
@@ -44,7 +51,7 @@ export function FieldRow({ but, lang, label }: { but: FieldSlug; lang: Lang; lab
           <ul key={String(copy)} aria-hidden={copy || undefined} className="flex">
             {rest.map((s) => (
               <li key={s} className="h-72 w-56 shrink-0 pe-4 sm:h-80 sm:w-64">
-                <FieldCard slug={s} lang={lang} tabIndex={copy ? -1 : undefined} />
+                <FieldCard slug={s} lang={lang} place="row" tabIndex={copy ? -1 : undefined} />
               </li>
             ))}
           </ul>

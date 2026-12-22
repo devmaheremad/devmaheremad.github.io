@@ -4,18 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import type { FieldSlug } from "@/content/fields";
 import { PHOTO_COUNT, stagePhoto } from "@/lib/field-photos";
 import { gsap, onReady, prefersReducedMotion } from "@/lib/motion";
-import { posesFor, type Pose, type Room, sideOf } from "./poses";
+import { type Orbit, orbitsFor, placeOf, type Room, sideOf } from "./poses";
 
 const PHOTOS = Array.from({ length: PHOTO_COUNT }, (_, n) => n);
 const clamp = gsap.utils.clamp;
 
-// The stage behind a field's story: five photos hang in a room, the one that belongs to the screen being read is large,
-// the next ones wait in front of it as small cards, and scrolling brings each to its place (poses.ts). They never stop
-// drifting. Only transforms and opacity change, so the browser moves them without drawing them again.
+// The stage behind a field's story: a room with five photos. The one that belongs to the screen being read keeps turning
+// in the middle, the other four circle around it, in front and behind, and scrolling swings the camera and brings the
+// next one in (poses.ts). It never stops. Only transforms and opacity change, so the browser moves the photos without
+// drawing them again.
 // The six panels of the story ([data-panel] inside the same [data-story]) change as the page scrolls.
 export default function FieldStage({ slug, rtl, labels }: { slug: FieldSlug; rtl: boolean; labels: { hold: string; play: string } }) {
   const root = useRef<HTMLDivElement>(null);
-  const light = useRef<HTMLDivElement>(null);
   const frames = useRef<(HTMLDivElement | null)[]>([]);
   const step = useRef(0);
   const speed = useRef(1);
@@ -107,19 +107,23 @@ export default function FieldStage({ slug, rtl, labels }: { slug: FieldSlug; rtl
 
   // ---- the room: where every photo hangs, frame by frame ----
   const clock = useRef(0);
+  const spin = useRef(0.5);
   const cam = useRef(0);
+  const haste = useRef(0);
+  const tip = useRef(0);
   const opened = useRef(0);
   const grown = useRef(PHOTOS.map((n) => (n ? 0 : 1)));
+  // The photos from the farthest to the nearest, as they are drawn.
+  const order = useRef([...PHOTOS]);
   useEffect(() => {
     if (!active) return;
     const stage = root.current!;
     const story = stage.closest<HTMLElement>("[data-story]")!;
-    const imgs = frames.current.map((f) => f!.firstElementChild as HTMLElement);
     const calm = prefersReducedMotion();
     const sway = calm ? 0.5 : 1;
     const dir = rtl ? -1 : 1;
     let room: Room;
-    let poses: Pose[][];
+    let orbits: Orbit[];
     let ready = false;
     const stop = onReady(() => (ready = true));
 
@@ -127,14 +131,22 @@ export default function FieldStage({ slug, rtl, labels }: { slug: FieldSlug; rtl
       const W = stage.clientWidth;
       const H = stage.clientHeight;
       const tall = W <= H;
-      if (tall) {
-        // On a phone the photo takes the space the longest text leaves free (offsetTop ignores the texts' own movement).
-        const tops = [...story.querySelectorAll<HTMLElement>("[data-panel]")].map((p) => (p.firstElementChild as HTMLElement).offsetTop);
-        stage.style.setProperty("--room", `${Math.round(Math.min(...tops))}px`);
-      }
+      // Where each text begins (offsetTop ignores the texts' own movement).
+      const tops = [...story.querySelectorAll<HTMLElement>("[data-panel]")].map((p) => (p.firstElementChild as HTMLElement).offsetTop);
+      // On a phone the photo takes the space the longest text leaves free.
+      if (tall) stage.style.setProperty("--room", `${Math.round(Math.min(...tops))}px`);
       const box = frames.current[0]!;
-      room = { W, H, w: box.offsetWidth, h: box.offsetHeight, tall };
-      poses = posesFor(room);
+      room = {
+        W,
+        H,
+        w: box.offsetWidth,
+        h: box.offsetHeight,
+        tall,
+        level: box.offsetTop + box.offsetHeight / 2 - H / 2,
+        eye: parseFloat(getComputedStyle(box.parentElement!).perspective),
+        floor: tops[tops.length - 1],
+      };
+      orbits = orbitsFor(room);
     };
 
     const pointer = { x: 0, y: 0 };
@@ -148,54 +160,102 @@ export default function FieldStage({ slug, rtl, labels }: { slug: FieldSlug; rtl
     const draw = (_: number, delta: number) => {
       // The drift never skips after a pause of the browser; the way to a new place keeps real time, also on a slow machine.
       const pull = (rate: number) => 1 - Math.exp((-Math.min(delta, 250) / 1000) * rate);
-      const t = (clock.current += (Math.min(delta, 60) / 1000) * speed.current);
-      // The scroll sets the place on the path; the room follows on its own time, so a wheel notch never shows as a step.
-      const i = Math.min(poses.length - 2, Math.floor(step.current));
-      const k = clamp(0, 1, (step.current - i - 0.1) / 0.8);
-      cam.current += (i + k * k * k * (k * (k * 6 - 15) + 10) - cam.current) * pull(5);
+      const dt = (Math.min(delta, 60) / 1000) * speed.current;
+      const t = (clock.current += dt);
+      // The scroll chooses the screen and turns the camera a little; the way to the next screen is one movement on its own
+      // time that always plays to its end, together with the text. It starts and lands softly (a critically damped spring).
+      const goal = Math.round(step.current);
+      tip.current += (step.current - goal - tip.current) * pull(4);
+      const s = Math.min(delta, 100) / 1000;
+      const k = 3.7;
+      const off = cam.current - goal;
+      const push = (haste.current + k * off) * s;
+      haste.current = (haste.current - k * push) * Math.exp(-k * s);
+      cam.current = clamp(0, orbits.length - 1, goal + (off + push) * Math.exp(-k * s));
       if (ready) opened.current += (1 - opened.current) * pull(2.4);
       const closed = 1 - opened.current;
       lean.x += (pointer.x - lean.x) * pull(3);
       lean.y += (pointer.y - lean.y) * pull(3);
 
-      const a = Math.min(poses.length - 2, Math.floor(cam.current));
+      const a = Math.min(orbits.length - 2, Math.floor(cam.current));
       const e = cam.current - a;
       const mix = (from: number, to: number) => from + (to - from) * e;
+      const [o, q] = [orbits[a], orbits[a + 1]];
+      const now: Orbit = {
+        x: mix(o.x, q.x),
+        y: mix(o.y, q.y),
+        // On the way to the other side the path is narrower, so the cards stay off the text that is leaving.
+        across: mix(o.across, q.across) * (1 - 0.3 * Math.sin(e * Math.PI)),
+        up: mix(o.up, q.up),
+        down: mix(o.down, q.down),
+        deep: mix(o.deep, q.deep),
+        steep: mix(o.steep, q.steep),
+        card: mix(o.card, q.card),
+        big: mix(o.big, q.big),
+      };
+      const side = mix(sideOf(a), sideOf(a + 1));
+      // The ring goes around once in 34 seconds. It holds during the opening and while two photos trade places: a card that
+      // passed them just then would meet them.
+      if (opened.current > 0.97) spin.current += ((dt * Math.PI * 2) / 34) * (1 - Math.min(1, 60 * Math.sin(e * Math.PI)));
+      // The camera: it swings around the whole scene all the time, further while the scroll takes it to the other side.
+      const swing = Math.sin(t * 0.52) * 13 * sway + lean.x * 4 * dir - closed * 12 - side * 7 + tip.current * 3 + Math.sin(e * Math.PI) * 16 * (sideOf(a) || 1);
+      const rise = 1.5 + Math.sin(t * 0.37) * 3.4 * sway - lean.y * 4;
+      const [sin, cos] = [Math.sin((swing * Math.PI) / 180), Math.cos((swing * Math.PI) / 180)];
+      const breath = Math.sin(t * 0.44) * 0.05 * sway;
+      // Rank (poses.ts), and the edges on the screen; a photo that is not shown yet takes no place.
+      const seen = PHOTOS.map(() => ({ rank: -Infinity, left: Infinity, right: -Infinity, top: 0, bottom: 0 }));
       for (const n of PHOTOS) {
         const el = frames.current[n]!;
-        const p = poses[a][n];
-        const q = poses[a + 1][n];
-        if (decoded.current.has(n)) grown.current[n] += (1 - grown.current[n]) * pull(2.6);
+        if (decoded.current.has(n)) grown.current[n] += (1 - grown.current[n]) * pull(2.2);
         const g = grown.current[n];
-        // A photo that leaves stays whole until it is out of the picture; one that arrives is there early.
-        const seen = p.o === q.o ? p.o : p.o ? 1 - clamp(0, 1, (e - 0.72) / 0.28) : clamp(0, 1, e / 0.3);
-        if (seen * g < 0.004) {
+        if (g < 0.004) {
           if (el.style.visibility !== "hidden") el.style.visibility = "hidden";
           continue;
         }
-        const size = mix(p.size, q.size);
-        // Small cards hang closer to the reader, so they drift and follow the pointer more.
-        const near = 1.9 - size;
+        const p = placeOf(n, cam.current, spin.current, now);
         const phase = n * 1.7;
-        const x = mix(p.x, q.x) * dir + ((Math.sin(t * 0.5 + phase) - Math.sin(phase)) * sway * 0.008 - lean.x * 0.012) * room.w * near;
-        const y = mix(p.y, q.y) + ((Math.sin(t * 0.63 + phase * 2) - Math.sin(phase * 2)) * sway * 0.012 - lean.y * 0.01) * room.h * near + (1 - g) * room.h * 0.12;
-        const tilt = 1.5 + Math.sin(t * 0.33 + phase * 1.4) * 1.6 * sway - lean.y * 2.2;
-        const turn = (mix(p.turn, q.turn) - closed * 12 * p.size) * dir + Math.sin(t * 0.4 + phase) * 2.4 * sway + lean.x * 3;
-        const roll = mix(p.roll, q.roll) * dir;
-        const scale = size * (1 + closed * 0.1 * p.size) * (0.7 + 0.3 * g);
+        // The scene turns as one: what is in front moves against what is behind.
+        const far = p.z + breath * room.w;
+        const x = (now.x + p.x * cos + far * sin) * dir;
+        const z = far * cos - p.x * sin;
+        const y = now.y + p.y + (Math.sin(t * 0.63 + phase * 2) - Math.sin(phase * 2)) * sway * 0.012 * room.h;
+        const turn = (p.turn + swing) * dir;
+        const roll = Math.sin(t * 0.41 + phase) * 1.2 * sway;
+        const scale = p.size * (1 + closed * 0.04) * (0.5 + 0.5 * g);
+        const fresh = el.style.visibility !== "visible";
         el.style.visibility = "visible";
-        el.style.opacity = (seen * g).toFixed(3);
-        // The roles keep their depth on every screen; only the closing screen puts its middle one in front.
-        el.style.zIndex = String(a === PHOTO_COUNT - 1 && e > 0.5 ? q.order : p.order);
-        el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotateX(${tilt.toFixed(3)}deg) rotateY(${turn.toFixed(3)}deg) rotateZ(${roll.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
-        // Inside its frame the photo itself keeps travelling, a little against the frame, like a view through a window.
-        // The photo is 15% larger than the frame, so it can go 7.5% each way.
-        const px = clamp(-7, 7, Math.sin(t * 0.21 + phase) * 3.6 * sway + lean.x * 1.4 - (x / room.W) * 3);
-        const py = clamp(-7, 7, Math.sin(t * 0.17 + phase * 1.3) * 3.4 * sway + lean.y * 1.2);
-        imgs[n].style.transform = `translate3d(${px.toFixed(3)}%,${py.toFixed(3)}%,0) scale(1.15)`;
+        el.style.opacity = g.toFixed(3);
+        el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateX(${(rise + p.y * 0.012).toFixed(3)}deg) rotateY(${turn.toFixed(3)}deg) rotateZ(${roll.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+        const half = (room.w * scale) / 2;
+        const [away, wide] = [half * Math.sin((turn * Math.PI) / 180), half * Math.cos((turn * Math.PI) / 180)];
+        const [near, back] = [room.eye / (room.eye - z - Math.abs(away)), room.eye / (room.eye - z + Math.abs(away))];
+        const high = ((room.h * scale) / 2) * 1.03 * near;
+        const [atLeft, atRight] = away > 0 ? [near, back] : [back, near];
+        seen[n].rank = p.rank;
+        // In its first moment, still almost unseen, a photo takes its place in the order whatever it overlaps.
+        if (fresh || g < 0.05) continue;
+        seen[n] = {
+          rank: p.rank,
+          left: (x - wide) * atLeft - high * 0.03,
+          right: (x + wide) * atRight + high * 0.03,
+          top: (y + room.level) * near - high,
+          bottom: (y + room.level) * near + high,
+        };
       }
-      if (!room.tall) light.current!.style.transform = `translate3d(${(mix(sideOf(a), sideOf(a + 1)) * dir * room.W * 0.215).toFixed(1)}px,0,0)`;
-      else light.current!.style.transform = "";
+      // What is nearer is drawn over what is behind, but two photos only change order while they are apart on the screen,
+      // so none ever jumps over another. One shared 3D space (preserve-3d) would sort them too, at half the frame rate
+      // without a graphics card, and there two photos that meet cut into each other.
+      const row = order.current;
+      for (let left = row.length - 1; left > 0; left--)
+        for (let k = 0; k < left; k++) {
+          const [p, q] = [seen[row[k]], seen[row[k + 1]]];
+          const apart = p.left > q.right || q.left > p.right || p.top > q.bottom || q.top > p.bottom;
+          if (p.rank > q.rank && apart) [row[k], row[k + 1]] = [row[k + 1], row[k]];
+        }
+      row.forEach((n, k) => {
+        const { style } = frames.current[n]!;
+        if (style.zIndex !== String(k)) style.zIndex = String(k);
+      });
     };
 
     measure();
@@ -216,9 +276,7 @@ export default function FieldStage({ slug, rtl, labels }: { slug: FieldSlug; rtl
 
   return (
     <div ref={root} className="field-stage">
-      <div aria-hidden className="field-sky">
-        <div ref={light} className="field-light" />
-      </div>
+      <div aria-hidden className="field-sky" />
       <div aria-hidden className="field-room">
         {PHOTOS.map((n) => (
           <div

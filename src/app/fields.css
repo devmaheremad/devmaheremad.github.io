@@ -42,32 +42,18 @@
   inset: 0;
 }
 
-/* Light in the field's colour, standing behind the large photo and moving with it (FieldStage.tsx). */
+/* Light in the field's colour behind the photos. It stands still: a light that moves is one more full-screen layer, and
+   costs a third of the frames on a computer without a graphics card. */
 .field-sky {
-  overflow: hidden;
-  background: radial-gradient(60% 50% at 18% 108%, color-mix(in oklab, var(--field-2) 20%, var(--bg)) 0%, transparent 70%), var(--bg);
+  --glow: 26%;
+  background:
+    radial-gradient(82vmax 66svh at 50% 48%, color-mix(in oklab, var(--field) var(--glow), var(--bg)) 0%, transparent 100%),
+    radial-gradient(60% 50% at 18% 108%, color-mix(in oklab, var(--field-2) 20%, var(--bg)) 0%, transparent 70%),
+    var(--bg);
 }
 
-.field-light {
-  position: absolute;
-  inset: 0;
-  transform: translate3d(calc(var(--dir) * 21.5vw), 0, 0);
-  will-change: transform;
-}
-
-.field-light::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 140vmax;
-  height: 128svh;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--field) 30%, var(--bg)) 0%, transparent 100%);
-  transform: translate(-50%, -50%);
-}
-
-:root[data-theme="light"] .field-light::before {
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--field) 20%, var(--bg)) 0%, transparent 100%);
+:root[data-theme="light"] .field-sky {
+  --glow: 18%;
 }
 
 .field-pin {
@@ -81,7 +67,7 @@
 /* The room and the five photos in it. Every frame is laid out at full size in the same place and only ever made smaller,
    so a photo stays sharp; poses.ts says where each one hangs. */
 .field-room {
-  --w: min(50vw, 98svh);
+  --w: min(48vw, 98svh);
   --h: calc(var(--w) * 0.8);
   perspective: 1500px;
 }
@@ -95,7 +81,7 @@
   overflow: hidden;
   border-radius: 1.75rem;
   background: color-mix(in oklab, var(--field) 14%, var(--bg-2));
-  box-shadow: 0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.55);
+  box-shadow: 0 1.75rem 3rem -1rem rgb(0 0 0 / 0.55);
   visibility: hidden;
   will-change: transform, opacity;
 }
@@ -103,7 +89,7 @@
 /* The first photo is in the page from the start, where the first frame of the motion finds it. */
 .field-photo[data-first] {
   visibility: visible;
-  transform: translate3d(calc(var(--dir) * 21.5vw), 0, 0) rotateX(1.5deg) rotateY(calc(var(--dir) * -20deg)) scale(1.1);
+  transform: translate3d(calc(var(--dir) * 26.4vw), 0, 0) rotateX(1.5deg) rotateY(calc(var(--dir) * -19deg)) scale(0.842);
 }
 
 /* A thin edge, so a dark photo keeps its shape on a dark page. */
@@ -119,12 +105,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.15);
-  will-change: transform;
 }
 
 :root[data-theme="light"] .field-photo {
-  box-shadow: 0 2.5rem 5rem -1.5rem rgb(20 16 10 / 0.4);
+  box-shadow: 0 1.75rem 3rem -1rem rgb(20 16 10 / 0.4);
 }
 
 .field-scrim {
@@ -147,16 +131,13 @@
   }
 
   .field-photo[data-first] {
-    transform: rotateX(1.5deg) rotateY(calc(var(--dir) * -20deg)) scale(1.1);
+    transform: rotateX(1.5deg) rotateY(calc(var(--dir) * -19deg)) scale(0.832);
   }
 
-  .field-light {
-    transform: none;
-  }
-
-  .field-light::before {
-    top: 30%;
-    height: 76svh;
+  .field-sky {
+    background:
+      radial-gradient(70vmax 40svh at 50% 30%, color-mix(in oklab, var(--field) var(--glow), var(--bg)) 0%, transparent 100%),
+      var(--bg);
   }
 
   .field-scrim {
@@ -368,7 +349,7 @@
   }
 
   .field-room {
-    --w: min(50vw, 92svh);
+    --w: min(48vw, 92svh);
   }
 
   .field-photo {
@@ -419,6 +400,9 @@
 /* ---------- the other fields: a row that never stops ---------- */
 .field-row {
   overflow: hidden;
+  /* Room for the cards' near edge as they turn. */
+  padding-block: 1.25rem;
+  margin-block: -1.25rem;
 }
 
 .field-row-track {
@@ -504,7 +488,24 @@
   background: var(--bg-2);
   color: #fff;
   transition: border-color 0.5s;
+  animation: field-sway 6.5s cubic-bezier(0.37, 0, 0.63, 1) var(--lag, 0s) infinite alternate;
 }
+
+/* Every card keeps turning in depth, each at its own moment. */
+@keyframes field-sway {
+  from { transform: perspective(var(--eye, 900px)) rotateY(calc(var(--turn, 16deg) * -1)) rotateX(5deg); }
+  to { transform: perspective(var(--eye, 900px)) rotateY(var(--turn, 16deg)) rotateX(-3deg); }
+}
+
+/* The large cards of the grid turn less, so two of them never touch. */
+.grid > * > .field-card {
+  --eye: 1700px;
+  --turn: 11deg;
+}
+
+:nth-child(4n + 2) > .field-card { --lag: -3.4s; }
+:nth-child(4n + 3) > .field-card { --lag: -7.9s; }
+:nth-child(4n) > .field-card { --lag: -11.2s; }
 
 :root[data-theme="light"] .field-card {
   --field: var(--f-light);
@@ -542,7 +543,7 @@
 }
 
 /* "Pause the motion" holds every loop on the page; visitors who asked for less motion get them slower. */
-[data-held] :is(.field-reel img, .field-row-track, .field-ring ul, .field-ring .field-card) {
+[data-held] :is(.field-reel img, .field-row-track, .field-ring ul, .field-card) {
   animation-play-state: paused;
 }
 
@@ -551,4 +552,5 @@
   .field-row-track { animation-duration: 180s; }
   .field-ring ul,
   .field-ring .field-card { animation-duration: 140s; }
+  .field-card { animation-duration: 16s; }
 }

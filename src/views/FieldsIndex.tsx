@@ -38,7 +38,7 @@ export default function FieldsIndex({ lang }: { lang: Lang }) {
             <ul>
               {FIELD_SLUGS.map((s, i) => (
                 <li key={s} style={{ "--i": i } as CSSProperties} dir={lang === "ar" ? "rtl" : "ltr"}>
-                  <FieldCard slug={s} lang={lang} eager />
+                  <FieldCard slug={s} lang={lang} place="ring" />
                 </li>
               ))}
             </ul>
@@ -47,7 +47,7 @@ export default function FieldsIndex({ lang }: { lang: Lang }) {
         <section aria-label={t.all} className="grid grid-cols-2 gap-4 px-5 pb-[12vh] pt-[6vh] sm:grid-cols-3 sm:px-10">
           {FIELD_SLUGS.map((s) => (
             <div key={s} data-rv className="aspect-[4/5] sm:aspect-square">
-              <FieldCard slug={s} lang={lang} />
+              <FieldCard slug={s} lang={lang} place="grid" />
             </div>
           ))}
         </section>

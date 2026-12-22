@@ -6,6 +6,18 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+
+### Changed
+- The photos on the pages for businesses move in depth again, like the first version: the photo of the screen being read
+  keeps turning, the other four circle around it, in front and behind, and the camera swings around them all. Scrolling to
+  the next screen is one movement that always plays to its end, together with the text.
+- The cards of the other fields, and the cards on `/business/`, keep turning in depth too, with sharper photos.
+
+### Fixed
+- These pages run smoothly on computers without a graphics card: 44 to 53 frames a second on a 1920 px window where it was
+  17. Each photo is one layer, the light behind them stands still, and the page orders the photos by depth itself.
+
 ## [1.1.3] - 2026-12-22
 
 ### Fixed
@@ -117,7 +129,8 @@ The site as built from 2026-11-03 to 2026-12-03 (`main` at `87705b1`), before an
 - Open Graph images, canonical URLs, structured data, sitemap and robots.
 - Custom domain devmaheremad.com on GitHub Pages.
 
-[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.3...main
+[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.2.0...main
+[1.2.0]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.3...v1.2.0
 [1.1.3]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.0...v1.1.1
