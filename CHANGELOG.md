@@ -6,6 +6,12 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-22
+
+### Fixed
+- The cards of the other fields, under every page for businesses and on `/business/`, show each photo in its own card
+  again, and the ring on `/business/` turns again. Their styles were lost in 1.1.1.
+
 ## [1.1.2] - 2026-12-22
 
 ### Changed
@@ -111,7 +117,8 @@ The site as built from 2026-11-03 to 2026-12-03 (`main` at `87705b1`), before an
 - Open Graph images, canonical URLs, structured data, sitemap and robots.
 - Custom domain devmaheremad.com on GitHub Pages.
 
-[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.2...main
+[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.3...main
+[1.1.3]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.0.0...v1.1.0

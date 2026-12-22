@@ -473,6 +473,25 @@
 
 /* Each card turns against the ring, so its name always faces the reader. */
 .field-ring .field-card {
+  animation: field-face 54s linear infinite;
+}
+
+@keyframes field-face {
+  from { transform: rotateY(calc(var(--i) * -40deg)) rotateX(7deg); }
+  to { transform: rotateY(calc(360deg - var(--i) * 40deg)) rotateX(7deg); }
+}
+
+@keyframes field-ring {
+  from { transform: translateZ(calc(var(--card) * -1.62)) rotateX(-7deg) rotateY(0); }
+  to { transform: translateZ(calc(var(--card) * -1.62)) rotateX(-7deg) rotateY(-360deg); }
+}
+
+.field-ring:hover :is(ul, .field-card),
+.field-ring:focus-within :is(ul, .field-card) {
+  animation-play-state: paused;
+}
+
+.field-card {
   --field: var(--f-dark);
   position: relative;
   display: flex;
