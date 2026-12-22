@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Syne"; src: url("../../public/fonts/syne-800.woff") format("woff"); font-weight: 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: #07070a; }
+body { position: relative; color: #ecebe6; font-family: "Segoe UI", system-ui, sans-serif; }
+.glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+.g1 { width: 520px; height: 520px; right: -120px; top: -160px; background: radial-gradient(circle, #4cc3ff 0%, transparent 65%); }
+.g2 { width: 460px; height: 460px; right: 120px; bottom: -260px; background: radial-gradient(circle, #b69cff 0%, transparent 65%); }
+.big { position: absolute; right: -40px; top: 60px; font-family: "Syne", sans-serif; font-weight: 800; font-size: 430px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(236,235,230,.09); }
+/* 135 px free on both sides: WhatsApp cuts 115 px there. */
+.wrap { position: absolute; inset: 62px 135px; display: flex; flex-direction: column; }
+.label { font-family: Consolas, "Cascadia Mono", monospace; font-size: 20px; letter-spacing: .18em; text-transform: uppercase; color: #8b8b95; }
+.name { margin-top: 56px; font-family: "Syne", sans-serif; font-weight: 800; font-size: 80px; line-height: .98; letter-spacing: -.02em; max-width: 930px; }
+.name .dot { color: #4cc3ff; }
+.role { margin-top: 26px; font-family: "Syne", sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -.01em;
+  background: linear-gradient(100deg, #4cc3ff, #b69cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.name i { font-style: normal; background: linear-gradient(100deg, #4cc3ff, #b69cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+ol { list-style: none; margin-top: 44px; width: 720px; border-top: 1px solid rgba(236,235,230,.14); }
+li { display: flex; gap: 30px; align-items: baseline; padding: 14px 0; font-size: 27px; border-bottom: 1px solid rgba(236,235,230,.14); }
+li b { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 400; font-size: 19px; color: #8b8b95; }
+.foot { margin-top: auto; display: flex; align-items: center; gap: 14px; font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 19px; letter-spacing: .1em; white-space: nowrap; text-transform: uppercase; color: #ecebe6; }
+.live { width: 14px; height: 14px; border-radius: 50%; background: #34d399; box-shadow: 0 0 18px #34d399; }
+.sep { color: #8b8b95; }
+</style></head>
+<body>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="big">03</div>
+  <div class="wrap">
+    <div class="label">( Case studies ) — devmaheremad.com</div>
+    <div class="name">How I <i>solved it.</i></div>
+    <ol>
+      <li><b>01</b>From about 55% to 95%+ on Lighthouse</li>
+      <li><b>02</b>FIFA World Cup Qatar 2022 ticket booking</li>
+      <li><b>03</b>Choosing Next.js for a multi-store SaaS</li>
+    </ol>
+    <div class="foot"><span class="live"></span>Maher Almashharawi <span class="sep">·</span> Senior Frontend Engineer</div>
+  </div>
+</body></html>

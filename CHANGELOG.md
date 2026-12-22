@@ -6,6 +6,14 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-22
+
+### Changed
+- The link previews of the pages for businesses show the photo of the field over the whole card, with the headline in the
+  middle, so WhatsApp no longer cuts the words when it crops the picture. The previews of the home pages and the case
+  studies keep their words away from the edges too.
+- All link previews are lighter JPEG files, for phones that have little time to fetch them.
+
 ## [1.2.0] - 2026-12-22
 
 ### Changed
@@ -129,7 +137,8 @@ The site as built from 2026-11-03 to 2026-12-03 (`main` at `87705b1`), before an
 - Open Graph images, canonical URLs, structured data, sitemap and robots.
 - Custom domain devmaheremad.com on GitHub Pages.
 
-[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.2.0...main
+[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.2.1...main
+[1.2.1]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.3...v1.2.0
 [1.1.3]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.1...v1.1.2

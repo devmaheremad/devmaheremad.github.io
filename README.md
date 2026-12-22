@@ -2,7 +2,7 @@
 
 **Live:** https://devmaheremad.com
 
-![devmaheremad.com](src/app/opengraph-image.png)
+![devmaheremad.com](src/app/opengraph-image.jpg)
 
 Personal site of a Senior Frontend Engineer (React, Next.js, TypeScript). A static Next.js export with a WebGL hero,
 smooth scrolling and scroll-driven animation, kept fast: Lighthouse 90+ performance and 100 accessibility, best practices and SEO.
@@ -58,8 +58,9 @@ Releases, tags and rollback: `docs/RELEASES.md`.
 ## Scripts
 - `python scripts/capture.py [name ...]` refreshes the project screenshots in `public/work/` with headless Edge.
 - `python scripts/make-half-images.py` makes the half-width copies of those screenshots for `srcset` (needs Pillow).
-- `scripts/brand/` holds the HTML sources of the link previews (`og-en.html`, `og-ar.html`) and the "M." icon
-  (`icon.html`, `icon-square.html` for Apple). Render them with headless Edge at 1200×630 or 512×512; the icon becomes
+- `scripts/make-og-images.mjs` draws every link preview (1200×630 JPEG). The home pages and the case studies come from the
+  HTML in `scripts/brand/` (`og-en.html`, `og-ar.html`, `og-case-studies.html`). `scripts/brand/` also holds the "M."
+  icon (`icon.html`, `icon-square.html` for Apple). Render it with headless Edge at 512×512; the icon becomes
   `src/app/favicon.ico` (16, 32, 48), `src/app/icon.png` (192) and `src/app/apple-icon.png` (180, from the square one).
 
 ## Stack
