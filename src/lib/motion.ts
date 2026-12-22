@@ -51,7 +51,8 @@ export function whenNear(el: Element | null, setup: () => void | (() => void), a
     start: () => `top bottom+=${Math.round(window.innerHeight * ahead)}`,
     // Never reaches its end, so it stays active from its start to the bottom of the page.
     end: "+=1000000",
-    onToggle: (self) => self.isActive && run(),
+    // A short page is in range at once: this then fires inside create(), before `near` exists.
+    onToggle: (self) => self.isActive && queueMicrotask(run),
     // Already in range when measured (on load, on resize, on a new page).
     onRefresh: (self) => self.progress > 0 && queueMicrotask(run),
   });

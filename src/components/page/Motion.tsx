@@ -28,7 +28,7 @@ export default function Motion({ children, className }: { children: ReactNode; c
     const ctx = gsap.context(() => {
       // ---- hero ----
       const heroSplits = (rtl ? [] : gsap.utils.toArray<HTMLElement>("[data-hero]")).map(
-        (h) => new SplitText(h, { type: "chars,lines", mask: "lines", aria: "auto" }),
+        (h) => new SplitText(h, { type: "chars,words,lines", mask: "lines", aria: "auto" }),
       );
       heroSplits.forEach((s) => s.chars.forEach((c) => c.closest(".text-gradient") && c.classList.add("text-gradient-char")));
       heroChars = heroSplits.flatMap((s) => s.chars);
