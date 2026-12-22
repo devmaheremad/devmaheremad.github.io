@@ -588,13 +588,19 @@ html.theme-fade * {
   transition-delay: 0s;
 }
 
+/* At the foot of the screen (the pages for businesses on phones) it comes in from below. */
+.snd-hint.is-docked:not(.is-shown) {
+  transform: translateY(0.45rem);
+}
+
 /* Moved below the hero's subtitle on phones (SoundHint.tsx): the arrow would point at nothing there. */
 .snd-hint[data-dropped] .snd-hint-arrow {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snd-hint {
+  .snd-hint,
+  .snd-hint.is-docked:not(.is-shown) {
     transform: none;
   }
 }

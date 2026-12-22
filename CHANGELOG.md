@@ -6,6 +6,16 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-22
+
+### Changed
+- On phones, the note about the sound no longer covers the photo of the pages for businesses: it is one slim line at the
+  foot of the screen.
+
+### Fixed
+- On small phones, and on any phone while the browser's bars are open, the headline of these pages no longer climbs over
+  the photo.
+
 ## [1.1.1] - 2026-12-22
 
 ### Changed
@@ -101,7 +111,8 @@ The site as built from 2026-11-03 to 2026-12-03 (`main` at `87705b1`), before an
 - Open Graph images, canonical URLs, structured data, sitemap and robots.
 - Custom domain devmaheremad.com on GitHub Pages.
 
-[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.1...main
+[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.2...main
+[1.1.2]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/devmaheremad/devmaheremad.github.io/compare/87705b1...v1.0.0

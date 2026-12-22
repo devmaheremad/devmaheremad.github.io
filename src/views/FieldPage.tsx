@@ -42,7 +42,7 @@ export default function FieldPage({ slug, lang }: { slug: string; lang: Lang }) 
         ]}
       />
       <main id="main" tabIndex={-1} data-field={slug} style={fieldVars(slug)}>
-        <section id="top" data-story data-step="0" className="field-story">
+        <section id="top" data-story data-hint-dock data-step="0" className="field-story">
           {/* Where "See what it holds" lands: the first chapter. */}
           <span id="inside" aria-hidden className="absolute top-[calc(16.7%+90px)]" />
           <div className="field-pin">
