@@ -6,6 +6,7 @@ import { gsap, onReady, scrollToId, SplitText } from "@/lib/motion";
 import { profile } from "@/content/site";
 import type { Lang } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
+import { hasWebGL } from "@/lib/webgl";
 import { holdSound, sfx } from "@/lib/sound";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
@@ -27,24 +28,6 @@ const T = {
   },
 };
 
-// Live WebGL only with a real GPU. Software renderers (SwiftShader, llvmpipe: headless browsers, Lighthouse,
-// PageSpeed Insights, very old machines) get a CSS version of the scene instead, which costs almost nothing.
-let webglSupport: boolean | undefined;
-function hasWebGL() {
-  if (webglSupport === undefined) {
-    try {
-      const c = document.createElement("canvas");
-      const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
-      const ext = gl?.getExtension("WEBGL_debug_renderer_info");
-      const renderer = gl && ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "";
-      // WARP ("Microsoft Basic Render Driver") is a CPU renderer too, but fast enough on real machines: keep it.
-      webglSupport = !!gl && !/swiftshader|llvmpipe/i.test(renderer);
-    } catch {
-      webglSupport = false;
-    }
-  }
-  return webglSupport;
-}
 const noSubscribe = () => () => {};
 
 export default function Hero({ lang = "en", intro }: { lang?: Lang; intro: string }) {

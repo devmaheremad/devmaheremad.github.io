@@ -12,6 +12,8 @@ export const profile = {
   intro:
     "I build fast, accessible React and Next.js frontends for SaaS, e-commerce and booking products. 5+ years, remote.",
   email: "hello@devmaheremad.com",
+  /** The number on the CV, for the pages for businesses (owner, 2026-12-22). Digits only, as wa.me takes it. */
+  whatsapp: "970599823829",
   cv: "https://drive.google.com/file/d/1IhayT82PmWktlbuYtWAnDIVpJUIxjxmg/view?usp=sharing",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/devmaheremad" },

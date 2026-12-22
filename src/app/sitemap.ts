@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { FIELD_SLUGS } from "@/content/fields";
 import { caseStudiesLong, companies } from "@/content/stories";
 
 export const dynamic = "force-static";
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...companies.map((c): [string, number] => [`/work/${c.slug}/`, 0.9]),
     ["/case-studies/", 0.9],
     ...caseStudiesLong.map((c): [string, number] => [`/case-studies/${c.slug}/`, 0.9]),
+    ["/business/", 0.9],
+    ...FIELD_SLUGS.map((s): [string, number] => [`/${s}/`, 0.9]),
     ["/strengths/", 0.8],
     ["/decisions/", 0.8],
     ["/stories/", 0.8],

@@ -31,6 +31,7 @@ function menuLinks(lang: Lang, pathname: string): NavLink[] {
     { href: localePath("/", lang), label: t.home },
     { href: localePath("/work/", lang), label: t.chapters },
     { href: localePath("/case-studies/", lang), label: t.caseStudies },
+    { href: localePath("/business/", lang), label: t.business },
     { href: localePath("/strengths/", lang), label: t.strengths },
     { href: localePath("/decisions/", lang), label: t.decisions },
     { href: localePath("/stories/", lang), label: t.stories },

@@ -7,11 +7,21 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 ## [Unreleased]
 
 ### Added
+- Pages for businesses, English and Arabic: one page per field (restaurants, cafés, sweets and bakeries, fast food,
+  clinics, beauty salons, gyms, hotels and chalets, shops) and `/business/`, which holds them all. Each page has its own
+  3D scene, drawn in code, that never stops moving and turns with the scroll; a button that opens a WhatsApp chat; and its
+  own link preview. A visitor without a graphics card gets a short film of the same scene (`scripts/film/`). A button
+  pauses the motion.
+- "For businesses" in the menu, and the new pages in the sitemap and `llms.txt`.
 - Two client sites in Work, Business websites, in English and Arabic: the Trader$Location landing page and Aboud
   Al-Sharyan's marketing website, each with a 1440 x 900 capture and its 720 px copy.
 - Privacy page, English and Arabic: "My publishing apps", the privacy and data-deletion text for the Meta apps
   Maher Content Publisher (the owner's Instagram account) and Maher Page Publisher (his Facebook Page), which only
   post to those two accounts of his.
+
+### Fixed
+- The privacy page showed "Something went wrong" on large screens: a section already in range while its trigger was being
+  made stopped the page. Headline words no longer break inside a word or before a full stop on phones.
 
 ## [1.0.0] - 2026-12-08
 

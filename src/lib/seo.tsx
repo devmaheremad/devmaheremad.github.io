@@ -20,6 +20,9 @@ export const OG_AR = {
   alt: "ماهر المشهراوي (Maher Almashharawi)، خبير هندسة البرمجيات · Senior Frontend Engineer. React وNext.js وTypeScript. devmaheremad.com",
 };
 
+/** The preview of a page for businesses: its own scene with its headline (scripts/film/og.mjs). */
+export const fieldImage = (slug: string, lang: Lang, alt: string) => ({ url: `/og/${slug}-${lang}.jpg`, width: 1200, height: 630, alt });
+
 // The English site description: the root layout's meta description and the web manifest.
 export const SITE_DESCRIPTION =
   "Senior Frontend Engineer with 5+ years building fast, accessible React and Next.js products for SaaS, e-commerce and booking. Remote, hybrid or on-site.";

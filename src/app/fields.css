@@ -1,0 +1,470 @@
+/* The pages for businesses (views/FieldPage.tsx, views/FieldsIndex.tsx). */
+
+/* ---------- each field carries its own two colours, for the text accents, the buttons and the light on the stage ---------- */
+[data-field] {
+  --field: var(--f-dark);
+  --field-2: var(--f-dark-2);
+  --accent: linear-gradient(100deg, var(--field), var(--field-2));
+  --cyan: var(--field);
+}
+
+:root[data-theme="light"] [data-field] {
+  --field: var(--f-light);
+  --field-2: var(--f-light-2);
+}
+
+/* The gradient is painted inside the letters' box, which is lower than Arabic letters with their marks: make it taller. */
+[data-field] .text-gradient {
+  padding-block: 0.22em;
+  margin-block: -0.22em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- the story: a track six screens long with the stage pinned inside it ---------- */
+.field-story {
+  position: relative;
+  height: 640svh;
+}
+
+.field-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.field-stage,
+.field-sky,
+.field-live,
+.field-scrim {
+  position: absolute;
+  inset: 0;
+}
+
+/* Light in the field's colour, standing behind the scene and moving with it. */
+.field-sky {
+  overflow: hidden;
+  background: radial-gradient(60% 50% at 18% 108%, color-mix(in oklab, var(--field-2) 20%, var(--bg)) 0%, transparent 70%), var(--bg);
+}
+
+.field-sky::before {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 140vmax;
+  height: 128svh;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--field) 30%, var(--bg)) 0%, transparent 100%);
+  transform: translate(calc(-50% + var(--side) * var(--dir) * 21.5vw), -50%);
+}
+
+:root[data-theme="light"] .field-sky::before {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--field) 20%, var(--bg)) 0%, transparent 100%);
+}
+
+/* Written by FieldStage as the page scrolls: the side of the screen (1 to -1), the size, and the lift of the last screen. */
+.field-pin {
+  --side: 1;
+  --zoom: 1;
+  --lift: 0;
+  --dir: 1;
+}
+
+[dir="rtl"] .field-pin {
+  --dir: -1;
+}
+
+/* The still and the film. The box is sized so the scene in it is exactly as large as the live one: the live camera shows
+   the scene's width in 60% of the screen or its height in 90% of it, whichever is smaller (FieldScene.tsx, Rig). */
+.field-stand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: min(60vw * var(--fw), 90svh * var(--fh));
+  aspect-ratio: 4 / 3;
+  transform: translate(calc(-50% + var(--side) * var(--dir) * 21.5vw), calc(-50% - var(--lift) * 12svh)) scale(var(--zoom));
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+  transition: opacity 0.9s ease;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .field-stand {
+    height: min(106vw * var(--fw), 56svh * var(--fh));
+    transform: translate(-50%, calc(-50% - 19svh)) scale(var(--zoom));
+  }
+
+  .field-sky::before {
+    top: 30%;
+    height: 76svh;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.field-stand[data-gone] {
+  opacity: 0;
+}
+
+.field-still img,
+.field-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.field-stand[data-film] .field-still {
+  visibility: hidden;
+}
+
+/* Where neither the live scene nor the film plays, the still keeps moving by itself. */
+.field-still {
+  position: absolute;
+  inset: 0;
+  animation: field-float 11s ease-in-out infinite alternate;
+}
+
+@keyframes field-float {
+  from {
+    transform: translateY(1.1%) rotate(-0.7deg);
+  }
+
+  to {
+    transform: translateY(-1.3%) rotate(0.7deg) scale(1.02);
+  }
+}
+
+.field-still-light,
+:root[data-theme="light"] .field-still-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .field-still-light {
+  display: block;
+}
+
+.field-live {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.field-live[data-drawn] {
+  opacity: 1;
+}
+
+.field-scrim {
+  pointer-events: none;
+  background: linear-gradient(to top, var(--bg) 0, transparent 22%);
+}
+
+/* On a phone the text stands under the scene, on the page's own colour. */
+@media (max-aspect-ratio: 1 / 1) {
+  .field-scrim {
+    background: linear-gradient(to top, var(--bg) 0, color-mix(in srgb, var(--bg) 88%, transparent) 36%, transparent 58%);
+  }
+}
+
+.field-hold {
+  position: absolute;
+  z-index: 3;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  inset-inline-end: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  color: var(--ink);
+  font-size: 0.8rem;
+  transition: border-color 0.4s;
+}
+
+.field-hold:hover {
+  border-color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .field-hold {
+    inset-inline-end: 2.5rem;
+    bottom: 2rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .field-hold {
+    top: 5.25rem;
+    bottom: auto;
+    width: 2.75rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .field-hold span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ---------- the panels: all six stand in the same place, one shows ---------- */
+.field-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 6rem 1.25rem 2.5rem;
+  pointer-events: none;
+}
+
+.field-panel:not([data-on="1"]) {
+  opacity: 0;
+  user-select: none;
+}
+
+.field-panel[data-on="1"] > div {
+  pointer-events: auto;
+}
+
+.field-panel:not([data-on="1"]) a {
+  pointer-events: none;
+}
+
+.field-panel > div {
+  width: min(100%, 37vw);
+}
+
+.field-panel[data-side="end"] {
+  justify-content: flex-end;
+}
+
+/* The scene comes closer on these screens, so the text keeps a little more to its side. */
+@media (min-aspect-ratio: 1 / 1) {
+  .field-panel[data-side] > div {
+    width: 33vw;
+  }
+}
+
+.field-panel[data-side="middle"] {
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
+}
+
+.field-panel[data-side="middle"] > div {
+  width: min(100%, 60rem);
+}
+
+@media (min-width: 640px) {
+  .field-panel {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .field-panel {
+    padding-inline: 5vw;
+  }
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .field-panel,
+  .field-panel[data-side="end"] {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .field-panel > div {
+    width: 100%;
+    max-width: 38rem;
+  }
+}
+
+/* ---------- WhatsApp button ---------- */
+.field-write {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.field-write:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- recent work: each capture keeps travelling inside its frame ---------- */
+.field-reel {
+  position: relative;
+  container-type: size;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.field-reel img {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  width: 100%;
+  height: auto;
+  animation: field-reel var(--reel, 46s) ease-in-out infinite alternate;
+}
+
+@keyframes field-reel {
+  0%, 4% { transform: translateY(0); }
+  96%, 100% { transform: translateY(calc(-100% + 100cqh)); }
+}
+
+/* ---------- the other fields: a row that never stops ---------- */
+.field-row {
+  overflow: hidden;
+}
+
+.field-row-track {
+  display: flex;
+  width: max-content;
+  animation: field-row 70s linear infinite;
+}
+
+[dir="rtl"] .field-row-track {
+  animation-name: field-row-rtl;
+}
+
+@keyframes field-row {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes field-row-rtl {
+  to { transform: translateX(50%); }
+}
+
+.field-row:hover .field-row-track,
+.field-row:focus-within .field-row-track {
+  animation-play-state: paused;
+}
+
+/* ---------- the index: the nine scenes on a turning ring ---------- */
+.field-ring {
+  --n: 9;
+  --card: clamp(8.5rem, 19vw, 17rem);
+  position: relative;
+  height: calc(var(--card) * 1.75);
+  perspective: calc(var(--card) * 6);
+  perspective-origin: 50% 18%;
+}
+
+.field-ring ul {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: field-ring 54s linear infinite;
+}
+
+.field-ring li {
+  position: absolute;
+  top: 12%;
+  left: calc(50% - var(--card) / 2);
+  width: var(--card);
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i) * 40deg)) translateZ(calc(var(--card) * 1.62));
+}
+
+/* Each card turns against the ring, so its name always faces the reader. */
+.field-ring .field-card {
+  animation: field-face 54s linear infinite;
+}
+
+@keyframes field-face {
+  from { transform: rotateY(calc(var(--i) * -40deg)) rotateX(7deg); }
+  to { transform: rotateY(calc(360deg - var(--i) * 40deg)) rotateX(7deg); }
+}
+
+@keyframes field-ring {
+  from { transform: translateZ(calc(var(--card) * -1.62)) rotateX(-7deg) rotateY(0); }
+  to { transform: translateZ(calc(var(--card) * -1.62)) rotateX(-7deg) rotateY(-360deg); }
+}
+
+.field-ring:hover :is(ul, .field-card),
+.field-ring:focus-within :is(ul, .field-card) {
+  animation-play-state: paused;
+}
+
+.field-card {
+  --field: var(--f-dark);
+  --field-2: var(--f-dark-2);
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: radial-gradient(90% 60% at 50% 36%, color-mix(in oklab, var(--field) 34%, var(--bg-2)), var(--bg-2) 100%);
+  transition: border-color 0.5s;
+}
+
+:root[data-theme="light"] .field-card {
+  --field: var(--f-light);
+  --field-2: var(--f-light-2);
+  background: radial-gradient(90% 60% at 50% 36%, color-mix(in oklab, var(--field) 20%, var(--bg-2)), var(--bg-2) 100%);
+}
+
+.field-card:hover,
+.field-card:focus-visible {
+  border-color: var(--field);
+}
+
+.field-card img {
+  position: absolute;
+  top: 6%;
+  left: -14%;
+  width: 128%;
+  max-width: none;
+  height: auto;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The small cards of the ring: a name on two lines stays under the scene. */
+.field-ring .field-card img {
+  top: 1%;
+}
+
+.field-card:hover img {
+  transform: scale(1.06);
+}
+
+.field-card .field-still-light,
+:root[data-theme="light"] .field-card .field-still-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .field-card .field-still-light {
+  display: block;
+}
+
+/* "Pause the motion" holds every loop on the page; visitors who asked for less motion get them slower. */
+[data-held] :is(.field-still, .field-reel img, .field-row-track, .field-ring ul, .field-ring .field-card) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-still { animation-duration: 24s; }
+  .field-reel img { animation-duration: 120s; }
+  .field-row-track { animation-duration: 180s; }
+  .field-ring ul,
+  .field-ring .field-card { animation-duration: 140s; }
+}
