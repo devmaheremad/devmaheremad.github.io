@@ -6,6 +6,8 @@ Audit row IDs (for example `NAV-03`) refer to `docs/audits/2026-12-08/portfolio-
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-22
+
 ### Added
 - Pages for businesses, English and Arabic: one page per field (restaurants, cafés, sweets and bakeries, fast food,
   clinics, beauty salons, gyms, hotels and chalets, shops) and `/business/`, which holds them all. Each page has its own
@@ -82,6 +84,7 @@ The site as built from 2026-11-03 to 2026-12-03 (`main` at `87705b1`), before an
 - Open Graph images, canonical URLs, structured data, sitemap and robots.
 - Custom domain devmaheremad.com on GitHub Pages.
 
-[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.0.0...main
+[Unreleased]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.1.0...main
+[1.1.0]: https://github.com/devmaheremad/devmaheremad.github.io/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/devmaheremad/devmaheremad.github.io/compare/87705b1...v1.0.0
 [0.1.0]: https://github.com/devmaheremad/devmaheremad.github.io/tree/87705b1
